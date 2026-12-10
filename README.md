@@ -2,6 +2,12 @@
 
 A standalone desktop app for scoring gene signatures and gating single cells in expression data. Start with raw 10x counts, a cell-by-gene CSV or TSV, or a saved Studio project. The desktop app, command line and MCP server use the same scoring engine.
 
+## Watch Seqtometry In Depth
+
+<a href="https://linuxfold.github.io/seqtometry/"><img src="docs/media/seqtometry-in-depth.jpg" width="480" alt="Watch Seqtometry In Depth, a narrated video"></a>
+
+[Play the narrated video (2:55)](https://linuxfold.github.io/seqtometry/) for a walkthrough of quality control, imputation, signature scoring, and sequential gating.
+
 ## Install with your agent
 
 Copy this prompt into an agent that can install software on your computer.
