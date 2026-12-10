@@ -11,10 +11,11 @@ use crate::{
     input::{Matrix, extension},
     library::{self, Signature, Suggestion},
     plot::Plot,
-    plot3d::{Cloud, Plot3D},
+    plot3d::{Cloud, FlatTransition, Plot3D},
     preprocess::Options,
     project::{Gate, Project, Region, SignatureView3D, export_set},
     score::{MarkerEvidence, Population},
+    transition::{Flatland, Morph},
     workflow::{self, PbmcWorkflow},
 };
 use anyhow::{Context, Result, ensure};
@@ -82,7 +83,7 @@ impl View {
             ctx.request_repaint();
         });
     }
-    fn cloud(&mut self, axes: [usize; 3]) -> &Cloud {
+    fn prepare_cloud(&mut self, axes: [usize; 3]) {
         if self
             .cloud
             .as_ref()
@@ -90,7 +91,6 @@ impl View {
         {
             self.cloud = Some((axes, Cloud::new(axes.map(|i| self.scores[&i].as_slice()))));
         }
-        &self.cloud.as_ref().unwrap().1
     }
     fn ready<const N: usize>(&self, axes: [usize; N]) -> bool {
         axes.iter().all(|i| self.scores.contains_key(i))
@@ -169,6 +169,7 @@ pub struct Studio {
     axes: [usize; 2],
     plot: Plot,
     plot_3d: Plot3D,
+    transition: Flatland,
     bounds_3d: Option<egui::Rect>,
     axis_picker: axes::AxisPicker,
     path: Option<PathBuf>,
@@ -185,6 +186,7 @@ pub struct Studio {
     draft_open: bool,
     gate_name: String,
     gate_region: Option<Region>,
+    gate_axes: [usize; 2],
     gate_action: Option<gate_actions::GateAction>,
     pending: Option<Request>,
     closing: bool,
@@ -222,6 +224,7 @@ impl Studio {
             axes: [0, 1],
             plot: Default::default(),
             plot_3d: Default::default(),
+            transition: Default::default(),
             bounds_3d: None,
             axis_picker: Default::default(),
             path: None,
@@ -238,6 +241,7 @@ impl Studio {
             draft_open: false,
             gate_name: String::new(),
             gate_region: None,
+            gate_axes: [0, 0],
             gate_action: None,
             pending: None,
             closing: false,
@@ -353,6 +357,16 @@ impl Studio {
         self.previous = self.view.replace(v).map(|old| (p.selected, old));
         p.set_axes_for(p.selected, self.axes);
         p.selected = id;
+        self.plot_3d.cancel_draft();
+        self.transition = Flatland::default();
+        if let Some(gate) = id.map(|index| &p.gates[index])
+            && let Region::Volume(volume) = &gate.region
+        {
+            p.view_3d = Some(SignatureView3D {
+                axes: [gate.x, gate.y, volume.z],
+                active: true,
+            });
+        }
         self.marker_reference = None;
         if let Some(axes) = p.axes_for(id) {
             self.axes = axes;
@@ -710,6 +724,7 @@ impl Studio {
                                     self.axes = [id, id];
                                     self.plot.suggested_dimensions(self.axes);
                                     self.gate_name = format!("{} · single-cell calibration", cal.target);
+                                    self.gate_axes = self.axes;
                                     self.gate_region = Some(Region::Interval([cal.threshold, 1.]));
                                     self.dirty = true;
                                 }
@@ -819,8 +834,6 @@ impl Studio {
     }
     fn central(&mut self, ctx: &egui::Context) {
         self.bounds_3d = None;
-        let p = self.project.as_mut().unwrap();
-        let v = self.view.as_mut().unwrap();
         egui::CentralPanel::default()
             .frame(
                 egui::Frame::central_panel(&ctx.style())
@@ -828,6 +841,8 @@ impl Studio {
                     .inner_margin(egui::Margin::symmetric(12, 10)),
             )
             .show(ctx, |ui| {
+                let p = self.project.as_mut().unwrap();
+                let v = self.view.as_mut().unwrap();
                 let ranked = v
                     .rankings
                     .get(&self.species)
@@ -866,6 +881,7 @@ impl Studio {
                                 active: in_3d,
                             });
                             view.active = in_3d;
+                            self.plot_3d.cancel_draft();
                             self.plot.reset();
                             self.dirty = true;
                         }
@@ -902,73 +918,176 @@ impl Studio {
                     ));
                 }
                 ui.separator();
-                if let Some(view) = p.view_3d.as_mut().filter(|view| view.active) {
-                    self.dirty |= self
-                        .axis_picker
-                        .show_3d(ui, &mut view.axes, &p.sets, ranked);
-                    let axes = view.axes;
-                    if !v.prepare(axes, &p.sets, ctx) {
-                        ui.spinner();
-                        ui.label("Scoring plot axes…");
-                        return;
+                let axes3 = p.view_3d.map(|view| view.axes);
+                let ready = if self.transition.will_animate(in_3d) {
+                    let [x, y, z] = axes3.expect("both views have been configured");
+                    v.prepare([self.axes[0], self.axes[1], x, y, z], &p.sets, ctx)
+                } else {
+                    true
+                };
+                let morph = self.transition.frame(ctx, in_3d, ready);
+                if morph.is_between() && !ready {
+                    // Keep the source graph visible while the destination's scores are computed.
+                    ui.scope(|ui| {
+                        ui.disable();
+                        ui.set_opacity(1.0);
+                        if in_3d {
+                            self.graph_2d(ui, ctx);
+                        } else {
+                            self.graph_3d(ui, ctx, None);
+                        }
+                    });
+                    self.plot.bounds = None;
+                    self.bounds_3d = None;
+                } else if morph.is_between() {
+                    // Both endpoints use the same layout they have when interactive.
+                    // Input stays with the view switch until a single graph is active.
+                    let area = ui.available_rect_before_wrap();
+                    let mut flat =
+                        ui.new_child(egui::UiBuilder::new().id_salt("flat-morph").max_rect(area));
+                    flat.disable();
+                    flat.set_opacity(morph.flat_opacity());
+                    self.graph_2d(&mut flat, ctx);
+                    if let Some(rect) = self.plot.data_rect {
+                        let mut volume = ui.new_child(
+                            egui::UiBuilder::new()
+                                .id_salt("volume-morph")
+                                .max_rect(area),
+                        );
+                        volume.disable();
+                        self.graph_3d(&mut volume, ctx, Some((morph, rect)));
                     }
-                    self.bounds_3d = Some(self.plot_3d.show(
-                        ui,
-                        v.cloud(axes),
-                        axes.map(|i| p.sets[i].name.as_str()),
-                    ));
-                    return;
+                    self.plot.bounds = None;
+                    self.bounds_3d = None;
+                } else if in_3d {
+                    self.graph_3d(ui, ctx, None);
+                } else {
+                    self.graph_2d(ui, ctx);
                 }
-                self.dirty |=
-                    self.axis_picker
-                        .show(ui, &mut self.axes, &mut self.plot, &p.sets, ranked);
-                let histogram = self.plot.mode.is_one_dimensional();
-                self.plot.toolbar(ui);
-                if histogram != self.plot.mode.is_one_dimensional() {
-                    self.axis_picker
-                        .sync_mode(&mut self.axes, &mut self.plot, ranked, &p.sets);
-                    self.dirty = true;
-                }
-                if !v.prepare(self.axes, &p.sets, ctx) {
-                    ui.spinner();
-                    ui.label("Scoring plot axes…");
-                    return;
-                }
-                let [x, y] = self.axes;
-                ui.weak(self.plot.instruction());
-                let outlines = p
-                    .gates
-                    .iter()
-                    .filter(|g| {
-                        g.parent == p.selected
-                            && g.x == x
-                            && (matches!(g.region, Region::Interval(_)) || g.y == y)
-                    })
-                    .map(|g| (g.name.as_str(), &g.region))
-                    .collect::<Vec<_>>();
-                if let Some(region) = self.plot.show(
-                    ui,
-                    &v.scores[&x],
-                    &v.scores[&y],
-                    [&p.sets[x].name, &p.sets[y].name],
-                    &outlines,
-                ) {
-                    self.gate_name = format!("Population {}", p.gates.len() + 1);
-                    self.gate_region = Some(region);
-                }
-                let ranked = v
-                    .rankings
-                    .get(&self.species)
-                    .map(Vec::as_slice)
-                    .unwrap_or_default();
-                self.dirty |= self.axis_picker.graph_menus(
-                    ui,
-                    &mut self.axes,
-                    &mut self.plot,
-                    &p.sets,
-                    ranked,
-                );
             });
+    }
+
+    fn graph_3d(
+        &mut self,
+        ui: &mut egui::Ui,
+        ctx: &egui::Context,
+        tween: Option<(Morph, egui::Rect)>,
+    ) {
+        let p = self.project.as_mut().unwrap();
+        let v = self.view.as_mut().unwrap();
+        let ranked = v
+            .rankings
+            .get(&self.species)
+            .map(Vec::as_slice)
+            .unwrap_or_default();
+        let view = p.view_3d.as_mut().unwrap();
+        ui.scope(|ui| {
+            if let Some((m, _)) = tween {
+                ui.set_opacity(m.volume_opacity());
+            }
+            self.dirty |= self
+                .axis_picker
+                .show_3d(ui, &mut view.axes, &p.sets, ranked);
+        });
+        let axes = view.axes;
+        if !v.prepare(axes, &p.sets, ctx) {
+            if tween.is_none() {
+                ui.spinner();
+                ui.label("Scoring plot axes…");
+            }
+            return;
+        }
+        v.prepare_cloud(axes);
+        let flat = tween.map(|(morph, flat_data)| FlatTransition {
+            morph,
+            flat_data,
+            flat_scores: (!self.plot.mode.is_one_dimensional() && v.ready(self.axes))
+                .then(|| self.axes.map(|i| v.scores[&i].as_slice())),
+        });
+        let outlines: Vec<_> = p
+            .gates
+            .iter()
+            .filter_map(|g| match &g.region {
+                Region::Volume(prism) if g.parent == p.selected && [g.x, g.y, prism.z] == axes => {
+                    Some((g.name.as_str(), prism))
+                }
+                _ => None,
+            })
+            .collect();
+        let (bounds, drawn) = self.plot_3d.show(
+            ui,
+            &v.cloud.as_ref().unwrap().1,
+            axes.map(|i| p.sets[i].name.as_str()),
+            axes,
+            p.selected,
+            &outlines,
+            flat,
+        );
+        if tween.is_none() {
+            self.bounds_3d = Some(bounds);
+            if let Some(prism) = drawn {
+                self.gate_name = format!("Population {}", p.gates.len() + 1);
+                self.gate_axes = [axes[0], axes[1]];
+                self.gate_region = Some(Region::Volume(prism));
+            }
+        }
+    }
+
+    fn graph_2d(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+        let p = self.project.as_ref().unwrap();
+        let v = self.view.as_mut().unwrap();
+        let ranked = v
+            .rankings
+            .get(&self.species)
+            .map(Vec::as_slice)
+            .unwrap_or_default();
+        self.dirty |= self
+            .axis_picker
+            .show(ui, &mut self.axes, &mut self.plot, &p.sets, ranked);
+        let histogram = self.plot.mode.is_one_dimensional();
+        self.plot.toolbar(ui);
+        if histogram != self.plot.mode.is_one_dimensional() {
+            self.axis_picker
+                .sync_mode(&mut self.axes, &mut self.plot, ranked, &p.sets);
+            self.dirty = true;
+        }
+        if !v.prepare(self.axes, &p.sets, ctx) {
+            ui.spinner();
+            ui.label("Scoring plot axes…");
+            return;
+        }
+        let [x, y] = self.axes;
+        ui.weak(self.plot.instruction());
+        let outlines = p
+            .gates
+            .iter()
+            .filter(|g| {
+                !matches!(g.region, Region::Volume(_))
+                    && g.parent == p.selected
+                    && g.x == x
+                    && (matches!(g.region, Region::Interval(_)) || g.y == y)
+            })
+            .map(|g| (g.name.as_str(), &g.region))
+            .collect::<Vec<_>>();
+        if let Some(region) = self.plot.show(
+            ui,
+            &v.scores[&x],
+            &v.scores[&y],
+            [&p.sets[x].name, &p.sets[y].name],
+            &outlines,
+        ) {
+            self.gate_name = format!("Population {}", p.gates.len() + 1);
+            self.gate_axes = self.axes;
+            self.gate_region = Some(region);
+        }
+        let ranked = v
+            .rankings
+            .get(&self.species)
+            .map(Vec::as_slice)
+            .unwrap_or_default();
+        self.dirty |=
+            self.axis_picker
+                .graph_menus(ui, &mut self.axes, &mut self.plot, &p.sets, ranked);
     }
     fn dialogs(&mut self, ctx: &egui::Context) {
         self.gate_action_dialog(ctx);
@@ -981,8 +1100,18 @@ impl Studio {
                 ui.text_edit_singleline(&mut self.gate_name);
                 ui.horizontal(|ui| {
                     let view = self.view.as_ref().unwrap();
-                    let ready = view.ready(self.axes);
-                    let finite = ready && view.scores[&self.axes[0]].iter().any(|v| v.is_finite());
+                    let [x, y] = self.gate_axes;
+                    let z = match self.gate_region.as_ref().unwrap() {
+                        Region::Volume(prism) => prism.z,
+                        _ => y,
+                    };
+                    let ready = view.ready([x, y, z]);
+                    let finite = ready
+                        && view.scores[&x].iter().enumerate().any(|(i, value)| {
+                            value.is_finite()
+                                && view.scores[&y][i].is_finite()
+                                && view.scores[&z][i].is_finite()
+                        });
                     save = ui
                         .add_enabled(finite, egui::Button::new("Save gate"))
                         .clicked();
@@ -1001,12 +1130,18 @@ impl Studio {
             if save {
                 let p = self.project.as_mut().unwrap();
                 let v = self.view.as_ref().unwrap();
-                let [x, y] = self.axes;
+                let [x, y] = self.gate_axes;
                 let result = (|| -> Result<()> {
                     let name = self.gate_name.trim();
                     p.validate_gate_name(p.selected, None, name)?;
                     let region = self.gate_region.as_ref().unwrap();
-                    let rows = region.members(&v.pop.rows, &v.scores[&x], &v.scores[&y])?;
+                    let rows = match region {
+                        Region::Volume(prism) => prism.members(
+                            &v.pop.rows,
+                            [x, y, prism.z].map(|i| v.scores[&i].as_slice()),
+                        )?,
+                        _ => region.members(&v.pop.rows, &v.scores[&x], &v.scores[&y])?,
+                    };
                     self.notice = format!("Saved {name} with {} cells", rows.len());
                     p.gates.push(Gate {
                         name: name.into(),
@@ -1296,7 +1431,11 @@ impl eframe::App for Studio {
             if self.open_queue.is_empty()
                 && self.job.is_none()
                 && self.project.as_ref().is_some_and(|p| {
-                    if p.view_3d.is_some_and(|view| view.active) {
+                    let in_3d = p.view_3d.is_some_and(|view| view.active);
+                    if self.transition.will_animate(in_3d) {
+                        return false;
+                    }
+                    if in_3d {
                         self.bounds_3d.is_some()
                     } else {
                         self.view.as_ref().is_some_and(|v| v.ready(self.axes))

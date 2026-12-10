@@ -128,6 +128,8 @@ impl Studio {
 
     fn reset_sample_controls(&mut self) {
         self.bounds_3d = None;
+        self.transition = Default::default();
+        self.plot_3d.cancel_draft();
         self.previous = None;
         self.gate_region = None;
         self.gate_action = None;

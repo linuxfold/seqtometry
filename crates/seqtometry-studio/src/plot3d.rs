@@ -1,6 +1,10 @@
+mod gates;
+
+use crate::{project::PrismGate, transition::Morph};
 use eframe::egui::{
     self, Align2, Color32, FontId, Painter, Pos2, Rect, RichText, Sense, Stroke, Vec2,
 };
+use gates::GateTools;
 use seqtometry_graphics::synthetic::SplitMix64;
 
 const MAX_POINTS: usize = 12_000;
@@ -11,8 +15,14 @@ const AXIS_COLORS: [Color32; 3] = [
     Color32::from_rgb(104, 73, 150),
 ];
 
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Cell {
+    row: usize,
+    scores: [f32; 3],
+}
+
 pub(super) struct Cloud {
-    points: Vec<[f32; 3]>,
+    points: Vec<Cell>,
     finite: usize,
     total: usize,
 }
@@ -26,12 +36,15 @@ impl Cloud {
         let mut points = Vec::with_capacity(xs.len().min(limit));
         let mut finite = 0;
         let mut rng = SplitMix64::new(1);
-        for ((&x, &y), &z) in xs.iter().zip(ys).zip(zs) {
+        for (row, ((&x, &y), &z)) in xs.iter().zip(ys).zip(zs).enumerate() {
             if !(x.is_finite() && y.is_finite() && z.is_finite()) {
                 continue;
             }
             finite += 1;
-            let point = [x as f32, y as f32, z as f32];
+            let point = Cell {
+                row,
+                scores: [x as f32, y as f32, z as f32],
+            };
             if points.len() < limit {
                 points.push(point);
             } else {
@@ -82,8 +95,8 @@ impl Camera {
     }
 
     fn projection(&self, canvas: Rect) -> Projection {
-        let (sin_yaw, cos_yaw) = self.yaw.sin_cos();
-        let (sin_pitch, cos_pitch) = self.pitch.sin_cos();
+        let (sin_yaw, cos_yaw) = f64::from(self.yaw).sin_cos();
+        let (sin_pitch, cos_pitch) = f64::from(self.pitch).sin_cos();
         Projection {
             right: [cos_yaw, -sin_yaw, 0.0],
             up: [sin_yaw * sin_pitch, cos_yaw * sin_pitch, cos_pitch],
@@ -97,15 +110,15 @@ impl Camera {
 struct Projection {
     center: Pos2,
     scale: f32,
-    right: [f32; 3],
-    up: [f32; 3],
-    depth: [f32; 3],
+    right: [f64; 3],
+    up: [f64; 3],
+    depth: [f64; 3],
 }
 
 impl Projection {
     fn project(&self, point: [f32; 3]) -> (Pos2, f32) {
-        let [x, y, z] = point.map(|v| v - 0.5);
-        let dot = |[a, b, c]: [f32; 3]| x * a + y * b + z * c;
+        let [x, y, z] = point.map(|v| f64::from(v) - 0.5);
+        let dot = |[a, b, c]: [f64; 3]| (x * a + y * b + z * c) as f32;
         (
             self.center + Vec2::new(dot(self.right), -dot(self.up)) * self.scale,
             dot(self.depth),
@@ -113,48 +126,145 @@ impl Projection {
     }
 }
 
+pub(super) struct FlatTransition<'a> {
+    pub(super) morph: Morph,
+    pub(super) flat_data: Rect,
+    pub(super) flat_scores: Option<[&'a [f64]; 2]>,
+}
+
 #[derive(Default)]
 pub struct Plot3D {
     camera: Camera,
+    gates: GateTools,
+    population_axes: Option<(Option<usize>, [usize; 3])>,
 }
 
 impl Plot3D {
-    pub(super) fn show(&mut self, ui: &mut egui::Ui, cloud: &Cloud, labels: [&str; 3]) -> Rect {
-        let total = cloud.total;
-        ui.horizontal_wrapped(|ui| {
-            if ui.small_button("Reset view").clicked() {
-                self.camera = Camera::default();
+    pub(super) fn cancel_draft(&mut self) {
+        self.gates.cancel();
+    }
+
+    pub(super) fn show(
+        &mut self,
+        ui: &mut egui::Ui,
+        cloud: &Cloud,
+        labels: [&str; 3],
+        axes: [usize; 3],
+        parent: Option<usize>,
+        outlines: &[(&str, &PrismGate)],
+        transition: Option<FlatTransition<'_>>,
+    ) -> (Rect, Option<PrismGate>) {
+        if self.population_axes != Some((parent, axes)) {
+            self.cancel_draft();
+            self.population_axes = Some((parent, axes));
+        }
+        if transition.is_some() {
+            self.cancel_draft();
+        }
+        ui.scope(|ui| {
+            if let Some(t) = &transition {
+                ui.multiply_opacity(t.morph.volume_opacity());
+                ui.disable();
             }
-            ui.label("Drag to rotate · Scroll or pinch to zoom");
-        });
+            self.draw(ui, cloud, labels, axes[2], outlines, transition.as_ref())
+        })
+        .inner
+    }
+
+    fn draw(
+        &mut self,
+        ui: &mut egui::Ui,
+        cloud: &Cloud,
+        labels: [&str; 3],
+        z: usize,
+        outlines: &[(&str, &PrismGate)],
+        transition: Option<&FlatTransition<'_>>,
+    ) -> (Rect, Option<PrismGate>) {
+        let total = cloud.total;
+        if self.gates.toolbar(ui) {
+            self.camera = Camera::default();
+        }
         let legend_height =
             4.0 * (ui.text_style_height(&egui::TextStyle::Body) + ui.spacing().item_spacing.y);
         let size = Vec2::new(
             ui.available_width(),
             (ui.available_height() - legend_height - 4.0).max(100.0),
         );
-        let (canvas, response) = ui.allocate_exact_size(size, Sense::drag());
-        if response.dragged_by(egui::PointerButton::Primary) {
-            self.camera.rotate(response.drag_delta());
-        }
-        if let Some(pointer) = response.hover_pos() {
-            let factor = ui.input(|i| i.zoom_delta() * (i.smooth_scroll_delta.y * 0.004).exp());
-            if factor != 1.0 {
-                self.camera.zoom_at(factor, pointer, canvas.center());
+        let (canvas, response) = ui.allocate_exact_size(size, Sense::click_and_drag());
+        if self.gates.orbiting() && transition.is_none() {
+            if response.dragged_by(egui::PointerButton::Primary) {
+                self.camera.rotate(response.drag_delta());
+            }
+            if let Some(pointer) = response.hover_pos() {
+                let factor = ui.input(|i| i.zoom_delta() * (i.smooth_scroll_delta.y * 0.004).exp());
+                if factor != 1.0 {
+                    self.camera.zoom_at(factor, pointer, canvas.center());
+                }
             }
         }
-        let cursor = if response.dragged() {
+        let cursor = if !self.gates.orbiting() {
+            egui::CursorIcon::Crosshair
+        } else if response.dragged() {
             egui::CursorIcon::Grabbing
         } else {
             egui::CursorIcon::Grab
         };
-        response.on_hover_cursor(cursor);
-        let p = ui.painter_at(canvas);
+        let response = response.on_hover_cursor(cursor);
+        let mut p = ui.painter_at(canvas);
+        p.set_fade_to_color(None);
         p.rect_filled(canvas, 3.0, Color32::from_rgb(248, 251, 251));
         let projection = self.camera.projection(canvas);
-        draw_grid(&p, &projection);
-        draw_cells(&p, &projection, &cloud.points);
-        draw_axis_titles(&p, &projection);
+        let morph = transition.map(|t| {
+            t.morph.projection(
+                t.flat_data,
+                canvas,
+                self.camera.yaw,
+                self.camera.pitch,
+                self.camera.zoom,
+                self.camera.offset,
+            )
+        });
+        let screen = |point| {
+            morph
+                .as_ref()
+                .map_or_else(|| projection.project(point).0, |m| m.project(point, None).0)
+        };
+        let mut grid_painter = p.clone();
+        if let Some(t) = transition {
+            grid_painter.multiply_opacity(t.morph.wall_opacity());
+        }
+        draw_grid(&grid_painter, &screen);
+        let depth_range = self.gates.depth(&projection);
+        let mut in_slice = 0;
+        draw_cells(&p, &cloud.points, |cell| {
+            if let Some([far, near]) = depth_range {
+                let d = f64::from(projection.project(cell.scores).1);
+                if !(far..=near).contains(&d) {
+                    return None;
+                }
+                in_slice += 1;
+            }
+            let (pos, depth) = if let Some(m) = &morph {
+                let flat_xy = transition.and_then(|t| t.flat_scores).and_then(|scores| {
+                    let x = *scores[0].get(cell.row)?;
+                    let y = *scores[1].get(cell.row)?;
+                    (x.is_finite() && y.is_finite()).then_some([x as f32, y as f32])
+                });
+                m.project_cell(cell.scores, flat_xy, cell.row)
+            } else {
+                projection.project(cell.scores)
+            };
+            Some((pos, depth))
+        });
+        draw_axis_titles(&p, &screen, projection.center);
+        for &(name, gate) in outlines {
+            gates::draw_outline(&p, &screen, name, gate);
+        }
+        let gate = if transition.is_none() && cloud.finite > 0 {
+            self.gates.gesture(ui, &response, &p, &projection, z)
+        } else {
+            None
+        };
         if cloud.finite == 0 {
             p.text(
                 canvas.center(),
@@ -164,7 +274,13 @@ impl Plot3D {
                 Color32::from_gray(50),
             );
         }
-        let counts = if cloud.finite != cloud.points.len() {
+        let counts = if depth_range.is_some() {
+            format!(
+                "{in_slice} of {} displayed cells in depth slice · {} scored cells",
+                cloud.points.len(),
+                cloud.finite
+            )
+        } else if cloud.finite != cloud.points.len() {
             format!(
                 "{} of {} scored cells shown · {} total",
                 cloud.points.len(),
@@ -189,12 +305,11 @@ impl Plot3D {
             });
             bounds = bounds.union(row.response.rect);
         }
-        bounds
+        (bounds, gate)
     }
 }
 
-fn draw_grid(p: &Painter, projection: &Projection) {
-    let screen = |point| projection.project(point).0;
+fn draw_grid(p: &Painter, screen: &impl Fn([f32; 3]) -> Pos2) {
     let floor = [[0., 0., 0.], [1., 0., 0.], [1., 1., 0.], [0., 1., 0.]];
     p.add(egui::Shape::convex_polygon(
         floor.map(screen).to_vec(),
@@ -228,10 +343,10 @@ fn draw_grid(p: &Painter, projection: &Projection) {
     }
 }
 
-fn draw_cells(p: &Painter, projection: &Projection, points: &[[f32; 3]]) {
+fn draw_cells(p: &Painter, points: &[Cell], project: impl FnMut(&Cell) -> Option<(Pos2, f32)>) {
     let mut visible: Vec<_> = points
         .iter()
-        .map(|&v| projection.project(v))
+        .filter_map(project)
         .filter(|(pos, _)| p.clip_rect().expand(3.0).contains(*pos))
         .collect();
     visible.sort_unstable_by(|a, b| a.1.total_cmp(&b.1));
@@ -263,8 +378,8 @@ fn draw_cells(p: &Painter, projection: &Projection, points: &[[f32; 3]]) {
     p.add(egui::Shape::mesh(mesh));
 }
 
-fn draw_axis_titles(p: &Painter, projection: &Projection) {
-    let origin = projection.project([0.; 3]).0;
+fn draw_axis_titles(p: &Painter, screen: &impl Fn([f32; 3]) -> Pos2, center: Pos2) {
+    let origin = screen([0.; 3]);
     let font = FontId::proportional(12.0);
     p.text(
         origin + Vec2::new(0.0, 4.0),
@@ -277,12 +392,12 @@ fn draw_axis_titles(p: &Painter, projection: &Projection) {
     for axis in 0..3 {
         let mut unit = [0.; 3];
         unit[axis] = 1.0;
-        let endpoint = projection.project(unit).0;
+        let endpoint = screen(unit);
         let line = endpoint - origin;
         if line.length() > 72.0 {
             let middle = origin + line * 0.5;
             let mut normal = line.rot90().normalized();
-            if normal.dot(middle - projection.center) < 0.0 {
+            if normal.dot(middle - center) < 0.0 {
                 normal = -normal;
             }
             p.line_segment(
@@ -302,7 +417,7 @@ fn draw_axis_titles(p: &Painter, projection: &Projection) {
                 ticks.push(tick_rect);
             }
         }
-        let direction = (endpoint - projection.center).normalized();
+        let direction = (endpoint - center).normalized();
         p.text(
             endpoint + 15.0 * direction,
             Align2::CENTER_CENTER,
@@ -327,8 +442,12 @@ mod tests {
         assert_eq!(cloud.finite, 3);
         assert_eq!(cloud.total, 6);
         assert_eq!(
-            cloud.points,
+            cloud.points.iter().map(|p| p.scores).collect::<Vec<_>>(),
             [[0.2, 0.7, 0.2], [0.4, 0.6, 0.8], [0.5, 0.5, 0.5]]
+        );
+        assert_eq!(
+            cloud.points.iter().map(|p| p.row).collect::<Vec<_>>(),
+            [2, 4, 5]
         );
         let limited = Cloud::from_scores(scores, 2);
         assert_eq!(limited.finite, 3);
@@ -379,7 +498,15 @@ mod tests {
                 },
                 |ctx| {
                     egui::CentralPanel::default().show(ctx, |ui| {
-                        plot.show(ui, &cloud, ["Panel A", "Panel B", "Panel C"]);
+                        plot.show(
+                            ui,
+                            &cloud,
+                            ["Panel A", "Panel B", "Panel C"],
+                            [0, 1, 2],
+                            None,
+                            &[],
+                            None,
+                        );
                     });
                 },
             );
@@ -408,3 +535,6 @@ mod tests {
         assert_eq!(unchanged, zoom);
     }
 }
+
+#[cfg(test)]
+mod gesture_tests;

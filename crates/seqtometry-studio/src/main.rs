@@ -3,6 +3,7 @@ mod agent_cli;
 mod agent_mcp;
 mod plot;
 mod plot3d;
+mod transition;
 mod ui;
 
 use anyhow::{Result, bail, ensure};

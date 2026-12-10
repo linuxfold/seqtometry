@@ -414,3 +414,171 @@ fn toggling_3d_and_picking_z_preserves_nested_gate_and_2d_axes() {
     assert_eq!(reopened.gates.len(), 2);
     assert_eq!(reopened.rows(reopened.selected), child_rows);
 }
+
+#[test]
+fn drawn_volume_saves_every_parent_cell_inside_the_gate_and_reopens_from_the_tree() {
+    use egui::{Event, Key, Modifiers, PointerButton, Pos2};
+
+    // One spatially coincident group is larger than the display reservoir. Interleaved
+    // minority rows make the original parent row IDs independently checkable after saving.
+    const N: usize = 12_480;
+    let majority: Vec<_> = (0..N).filter(|r| r % 100 != 0).collect();
+    let all: Vec<_> = (0..N).collect();
+    let genes: Vec<_> = ["A", "B", "C", "D"].into_iter().map(String::from).collect();
+    let mut project = Project::new(Matrix {
+        name: "Two clusters".into(),
+        sparse_input: true,
+        genes: genes.clone(),
+        ids: (0..N).map(|r| format!("cell-{r}")).collect(),
+        cells: (0..N)
+            .map(|r| {
+                if r % 100 == 0 {
+                    vec![(1, 4.), (3, 4.)]
+                } else {
+                    vec![(0, 4.), (2, 4.)]
+                }
+            })
+            .collect(),
+    });
+    project.sets = genes[..3]
+        .iter()
+        .map(|g| Signature {
+            name: format!("Score {g}"),
+            genes: vec![g.clone()],
+            source: "Fixture".into(),
+        })
+        .collect();
+    project.gates.push(Gate {
+        name: "Scored".into(),
+        x: 0,
+        y: 0,
+        parent: None,
+        rows: all.clone(),
+        region: Region::Interval([0., 1.]),
+    });
+    project.selected = Some(0);
+    project.set_axes_for(Some(0), [0, 1]);
+    project.view_3d = Some(SignatureView3D {
+        axes: [2, 0, 1],
+        active: true,
+    });
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("Clusters.seqstudio");
+    project.save(&path).unwrap();
+    let ctx = egui::Context::default();
+    let mut studio = Studio::with_context(&ctx, vec![path.clone()], None);
+    let draw = wait_for_plot(&mut studio, &ctx, |s| s.bounds_3d.is_some());
+    click_workspace(
+        &mut studio,
+        &ctx,
+        visible_label(&draw, "Rectangle", |_| true),
+    );
+
+    // Locate the majority group on the rendered cloud, just as a user would.
+    let draw = workspace_frame(&mut studio, &ctx, vec![]);
+    let mut points = draw
+        .shapes
+        .iter()
+        .find_map(|shape| match &shape.shape {
+            egui::Shape::Mesh(m) if m.vertices.len() == 12_000 * 6 => Some(
+                m.vertices
+                    .chunks_exact(6)
+                    .map(|hex| hex[0].pos.lerp(hex[3].pos, 0.5))
+                    .collect::<Vec<_>>(),
+            ),
+            _ => None,
+        })
+        .expect("Visible 12,000-cell reservoir");
+    points.sort_unstable_by(|a, b| a.x.total_cmp(&b.x).then(a.y.total_cmp(&b.y)));
+    let center = points[points.len() / 2];
+    let delta = egui::vec2(8., 8.);
+    let pointer = |pos: Pos2, pressed| Event::PointerButton {
+        pos,
+        button: PointerButton::Primary,
+        pressed,
+        modifiers: Modifiers::NONE,
+    };
+    workspace_frame(
+        &mut studio,
+        &ctx,
+        vec![
+            Event::PointerMoved(center - delta),
+            pointer(center - delta, true),
+        ],
+    );
+    workspace_frame(&mut studio, &ctx, vec![Event::PointerMoved(center + delta)]);
+    workspace_frame(&mut studio, &ctx, vec![pointer(center + delta, false)]);
+    let draw = workspace_frame(&mut studio, &ctx, vec![]);
+    assert!(matches!(studio.gate_region, Some(Region::Volume(_))));
+    let field = visible_label(&draw, "Population 2", |_| true);
+    click_workspace(&mut studio, &ctx, field);
+    let command = Modifiers {
+        command: true,
+        ..Modifiers::NONE
+    };
+    let draw = workspace_frame(
+        &mut studio,
+        &ctx,
+        vec![
+            Event::Key {
+                key: Key::A,
+                physical_key: None,
+                pressed: true,
+                repeat: false,
+                modifiers: command,
+            },
+            Event::Text("Majority".into()),
+        ],
+    );
+    assert_eq!(studio.gate_name, "Majority");
+    click_workspace(
+        &mut studio,
+        &ctx,
+        visible_label(&draw, "Save gate", |_| true),
+    );
+    assert!(studio.gate_region.is_none());
+    let project = studio.project.as_ref().unwrap();
+    assert_eq!(project.gates.len(), 2);
+    let volume = &project.gates[1];
+    let Region::Volume(prism) = &volume.region else {
+        panic!("Expected 3D gate")
+    };
+    assert_eq!([volume.x, volume.y, prism.z], [2, 0, 1]);
+    assert_eq!(volume.parent, Some(0));
+    assert_eq!(volume.rows, majority);
+
+    let tree = workspace_frame(&mut studio, &ctx, vec![]);
+    let row = visible_label(&tree, "Majority", |p| p.x < 280.);
+    visible_label(&tree, &majority.len().to_string(), |p| {
+        p.x > row.x && p.x < 280. && (p.y - row.y).abs() < 2.
+    });
+    click_workspace(&mut studio, &ctx, row);
+    finish_job(&mut studio);
+    assert_eq!(studio.view.as_ref().unwrap().pop.rows, majority);
+    assert!(studio.save(false).unwrap());
+
+    let reopened = Project::open(&path).unwrap();
+    assert_eq!(reopened.selected, Some(1));
+    assert_eq!(reopened.rows(Some(1)), majority);
+    let volume = &reopened.gates[1];
+    let Region::Volume(prism) = &volume.region else {
+        panic!("Missing saved 3D gate")
+    };
+    assert_eq!(volume.name, "Majority");
+    let parent = Population::new(&reopened.matrix, reopened.rows(volume.parent));
+    let score_sets = [volume.x, volume.y, prism.z].map(|i| reopened.sets[i].genes.as_slice());
+    let scores = parent.scores_many(&score_sets, true);
+    assert_eq!(
+        prism
+            .members(&parent.rows, [&scores[0], &scores[1], &scores[2]])
+            .unwrap(),
+        majority
+    );
+    assert_eq!(reopened.gates[0].name, "Scored");
+    assert_eq!(reopened.gates[0].rows, all);
+    assert!(matches!(
+        reopened.gates[0].region,
+        Region::Interval([0., 1.])
+    ));
+    assert_eq!(reopened.axes_for(Some(0)), Some([0, 1]));
+}

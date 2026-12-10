@@ -41,6 +41,7 @@ impl Tool {
 }
 pub struct Plot {
     pub bounds: Option<Rect>,
+    pub data_rect: Option<Rect>,
     pub axis_controls: Option<[egui::Response; 2]>,
     pub mode: Plot2DMode,
     pub tool: Tool,
@@ -54,6 +55,7 @@ impl Default for Plot {
     fn default() -> Self {
         Self {
             bounds: None,
+            data_rect: None,
             axis_controls: None,
             mode: Plot2DMode::Contour,
             tool: Tool::Box,
@@ -169,6 +171,7 @@ impl Plot {
         self.texture = None;
         self.axis_controls = None;
         self.bounds = None;
+        self.data_rect = None;
         self.start = None;
         self.points.clear();
     }
@@ -300,6 +303,7 @@ impl Plot {
         let (_, outer) = ui.allocate_space(Vec2::new(side + left + 12., side + 63.));
         self.bounds = Some(outer);
         let rect = Rect::from_min_size(outer.min + Vec2::new(left, 10.), Vec2::splat(side));
+        self.data_rect = Some(rect);
         let r = ui.interact(
             rect,
             ui.id().with("signature-canvas"),

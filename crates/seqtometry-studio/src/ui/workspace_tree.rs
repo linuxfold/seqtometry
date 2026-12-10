@@ -167,7 +167,14 @@ fn draw_sample(
             FontId::proportional(12.),
             text_color,
         );
-        let hint = if id.is_some() {
+        let hint = if let Some(gate) = id.map(|i| &project.gates[i])
+            && let crate::project::Region::Volume(volume) = &gate.region
+        {
+            format!(
+                "{title} · 3D gate\n{count} of {parent_count} parent cells ({pct})\nX  {}\nY  {}\nZ  {}",
+                project.sets[gate.x].name, project.sets[gate.y].name, project.sets[volume.z].name
+            )
+        } else if id.is_some() {
             format!("{title}\n{count} of {parent_count} parent cells ({pct})")
         } else {
             format!(
