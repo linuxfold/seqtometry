@@ -12,10 +12,18 @@ extern "C" void seq_rank(RankedGene* values, std::size_t n) {
 
 // matrixStats rowMeans2(refine=TRUE), followed by rowSds(center=mean).
 extern "C" void seq_moments(const double* x, std::size_t n, double* mean, double* sd) {
-    long double sum=0, correction=0, deviations=0;
+#if defined(__linux__) || defined(__MINGW32__)
+    // Linux and Windows matrixStats accumulate rowMeans2 in double. Base R rowMeans,
+    // used for squared deviations in rowSds, accumulates in long double.
+    using MeanAccumulator = double;
+#else
+    using MeanAccumulator = long double;
+#endif
+    MeanAccumulator sum=0, correction=0;
+    long double deviations=0;
     for (std::size_t i=0;i<n;i++) sum+=x[i];
-    const long double avg=sum/n;
-    for (std::size_t i=0;i<n;i++) correction+=static_cast<long double>(x[i])-avg;
+    const MeanAccumulator avg=sum/n;
+    for (std::size_t i=0;i<n;i++) correction+=static_cast<MeanAccumulator>(x[i])-avg;
     *mean=static_cast<double>(avg+correction/n);
     for (std::size_t i=0;i<n;i++) {
         const double delta=x[i]-*mean;
@@ -48,6 +56,15 @@ extern "C" void seq_sparse_moments(const double* nz, std::size_t k, std::size_t 
 }
 
 // Use the host C++ toolchain's contraction rules, as in the Rcpp kernel.
+static double subtract_stride(double running, std::size_t stride, double decrement) {
+#if defined(__linux__) && defined(__aarch64__)
+    // Linux's optimized AArch64 Rcpp kernel fuses each stride decrement.
+    return std::fma(-static_cast<double>(stride), decrement, running);
+#else
+    return running - stride * decrement;
+#endif
+}
+
 extern "C" double seq_walk(const std::size_t* hits, std::size_t k, std::size_t n) {
     const auto center=static_cast<long>((n+1)/2);
     auto weight=[center](std::size_t rank){return std::abs(static_cast<long>(rank)+1-center);};
@@ -56,13 +73,13 @@ extern "C" double seq_walk(const std::size_t* hits, std::size_t k, std::size_t n
     const double dec=1./(n-k);
     std::size_t previous=n;
     for(std::size_t i=0;i<k;++i) {
-        running-=(previous-hits[i]-1)*dec;
+        running=subtract_stride(running,previous-hits[i]-1,dec);
         if(running<low) low=running;
         running+=weight(hits[i])/total;
         if(running>high) high=running;
         previous=hits[i];
     }
-    running-=previous*dec;
+    running=subtract_stride(running,previous,dec);
     if(running<low) low=running;
     return low+high;
 }

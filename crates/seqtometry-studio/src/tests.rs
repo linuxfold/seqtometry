@@ -67,6 +67,17 @@ fn r_example_and_streaming_agree_including_undefined_sets() {
     }
 }
 
+#[cfg(any(target_os = "linux", all(target_os = "windows", target_env = "gnu")))]
+#[test]
+fn dense_gene_moments_match_matrixstats_for_tied_zeros() {
+    let mut m = matrix();
+    m.cells = vec![vec![], vec![], vec![(0, 1.)]];
+    let population = Population::new(&Arc::new(m), vec![0, 1, 2]);
+    // matrixStats::rowMeans2 and rowSds(center = mean) for c(0, 0, 1).
+    assert_eq!(population.means[0], 0.33333333333333337);
+    assert_eq!(population.sds[0], 0.5773502691896258);
+}
+
 #[test]
 fn nested_gates_export_only_original_barcodes_and_reopen_with_reusable_signatures() {
     let tmp = tempdir().unwrap();
