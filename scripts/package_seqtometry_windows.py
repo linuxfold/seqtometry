@@ -24,7 +24,8 @@ def copy(source, dest):
 
 
 def stage_runtime(executable, dest, compiler, sysroot):
-    directories = [compiler.parent, sysroot / "bin", sysroot / "lib/rustlib" / TARGET / "bin"]
+    rust_bin = sysroot / "lib/rustlib" / TARGET / "bin"
+    directories = [rust_bin / "self-contained", rust_bin, sysroot / "bin", compiler.parent]
     pending = [executable]
     seen = set()
     while pending:

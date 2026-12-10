@@ -21,9 +21,9 @@ Run these commands in PowerShell. The setup script uses `RTOOLS45_HOME` or the s
 ```powershell
 git clone --branch main --single-branch https://github.com/linuxfold/seqtometry.git
 Set-Location seqtometry
-. .\scripts\use_windows_rtools.ps1
-rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal
+rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal --component rust-mingw
 if ($LASTEXITCODE -ne 0) { throw "Rust installation failed" }
+. .\scripts\use_windows_rtools.ps1
 cargo +stable-x86_64-pc-windows-gnu build --locked --release --target x86_64-pc-windows-gnu -p seqtometry-studio
 if ($LASTEXITCODE -ne 0) { throw "Studio build failed" }
 $studio = (Resolve-Path .\target\x86_64-pc-windows-gnu\release\seqtometry-studio.exe).Path
