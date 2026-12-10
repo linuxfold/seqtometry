@@ -6,7 +6,7 @@ A standalone desktop app for scoring gene signatures and gating single cells in 
 
 Give your local coding agent this prompt:
 
-> Install Seqtometry Studio for me from https://github.com/linuxfold/seqtometry on the main branch. Follow INSTALL.md, build the macOS app, and verify the installed app and its agent interface. Tell me where the app is and which commit you installed.
+> Install Seqtometry Studio for me from https://github.com/linuxfold/seqtometry on the main branch. Follow INSTALL.md for my operating system, build the desktop app, and verify the installed app and its agent interface. Tell me where the app is and which commit you installed.
 
 [Installation guide](INSTALL.md) · [Desktop workflows](crates/seqtometry-studio/README.md) · [Agent and MCP interface](crates/seqtometry-studio/AGENT_API.md)
 
