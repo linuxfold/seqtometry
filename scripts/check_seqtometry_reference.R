@@ -1,9 +1,9 @@
 # Rscript scripts/check_seqtometry_reference.R STUDIO [UPSTREAM_SOURCE] [PBMC_10X_FOLDER]
-# Without a source checkout this uses the installed Bioconductor package.
+# Use - for UPSTREAM_SOURCE to compare the installed package with real PBMC counts.
 args <- commandArgs(TRUE)
 stopifnot(length(args) >= 1L)
 studio <- normalizePath(args[1])
-if (length(args) >= 2L && nzchar(args[2])) {
+if (length(args) >= 2L && nzchar(args[2]) && args[2] != "-") {
     library(MatrixGenerics)
     library(checkmate)
     library(data.table)

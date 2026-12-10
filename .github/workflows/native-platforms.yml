@@ -56,18 +56,25 @@ jobs:
         run: |
           git clone --single-branch --branch RELEASE_3_24 https://git.bioconductor.org/packages/Seqtometry reference-seqtometry
           git -C reference-seqtometry checkout --detach 34e40dea9d32e368031e7d9961ce49696874dbbe
+      - name: Get the original 10x PBMC3k reference counts
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --location --retry 3 -o pbmc3k.tar.gz https://cf.10xgenomics.com/samples/cell-exp/1.1.0/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz
+          echo '847d6ebd9a1ec9a768f2be7e40ca42cbfe75ebeb6d76a4c24167041699dc28b5  pbmc3k.tar.gz' | sha256sum --check
+          mkdir reference-pbmc
+          tar -xzf pbmc3k.tar.gz -C reference-pbmc
       - name: Compare Linux scores against released Seqtometry 1.2.0
         if: runner.os == 'Linux'
         run: |
           # Ubuntu's RcppArmadillo selects C++11; the released score kernel uses std::greater<>.
           printf '%s\n' 'CXX11STD = -std=gnu++17' > "$RUNNER_TEMP/reference.Makevars"
-          R_MAKEVARS_USER="$RUNNER_TEMP/reference.Makevars" Rscript --vanilla scripts/check_seqtometry_reference.R target/debug/seqtometry-studio reference-seqtometry
+          R_MAKEVARS_USER="$RUNNER_TEMP/reference.Makevars" Rscript --vanilla scripts/check_seqtometry_reference.R target/debug/seqtometry-studio reference-seqtometry reference-pbmc/filtered_gene_bc_matrices/hg19
       - name: Compare scores against the released Bioconductor Windows x64 binary
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
-          Rscript --vanilla scripts/check_seqtometry_reference.R target/x86_64-pc-windows-gnu/release/seqtometry-studio.exe
+          Rscript --vanilla scripts/check_seqtometry_reference.R target/x86_64-pc-windows-gnu/release/seqtometry-studio.exe - reference-pbmc/filtered_gene_bc_matrices/hg19
       - name: Stage and exercise Windows delivery
         if: runner.os == 'Windows'
         shell: pwsh
