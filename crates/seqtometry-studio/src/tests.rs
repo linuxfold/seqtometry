@@ -78,6 +78,18 @@ fn dense_gene_moments_match_matrixstats_for_tied_zeros() {
     assert_eq!(population.sds[0], 0.5773502691896258);
 }
 
+#[cfg(any(target_os = "linux", all(target_os = "windows", target_env = "gnu")))]
+#[test]
+fn sparse_gene_moments_match_sparsematrixstats_for_implicit_zeros() {
+    let mut m = matrix();
+    m.sparse_input = true;
+    m.ids.extend(["c4".to_owned(), "c5".to_owned()]);
+    m.cells = vec![vec![], vec![], vec![], vec![(0, 1.)], vec![(0, 1.)]];
+    let population = Population::new(&Arc::new(m), vec![0, 1, 2, 3, 4]);
+    assert_eq!(population.means[0], 0.4);
+    assert_eq!(population.sds[0], 0.5477225575051662);
+}
+
 #[test]
 fn nested_gates_export_only_original_barcodes_and_reopen_with_reusable_signatures() {
     let tmp = tempdir().unwrap();

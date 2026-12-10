@@ -10,20 +10,21 @@ extern "C" void seq_rank(RankedGene* values, std::size_t n) {
     std::sort(values, values+n, [](const RankedGene& a, const RankedGene& b) {return a.value < b.value;});
 }
 
+#if defined(__linux__) || defined(__MINGW32__)
+// The Linux and Rtools builds of matrixStats and sparseMatrixStats use double.
+using MatrixStatsAccumulator = double;
+#else
+using MatrixStatsAccumulator = long double;
+#endif
+
 // matrixStats rowMeans2(refine=TRUE), followed by rowSds(center=mean).
 extern "C" void seq_moments(const double* x, std::size_t n, double* mean, double* sd) {
-#if defined(__linux__) || defined(__MINGW32__)
-    // Linux and Windows matrixStats accumulate rowMeans2 in double. Base R rowMeans,
-    // used for squared deviations in rowSds, accumulates in long double.
-    using MeanAccumulator = double;
-#else
-    using MeanAccumulator = long double;
-#endif
-    MeanAccumulator sum=0, correction=0;
+    MatrixStatsAccumulator sum=0, correction=0;
+    // Base R rowMeans, used for the squared deviations, has its own accumulator.
     long double deviations=0;
     for (std::size_t i=0;i<n;i++) sum+=x[i];
-    const MeanAccumulator avg=sum/n;
-    for (std::size_t i=0;i<n;i++) correction+=static_cast<MeanAccumulator>(x[i])-avg;
+    const MatrixStatsAccumulator avg=sum/n;
+    for (std::size_t i=0;i<n;i++) correction+=static_cast<MatrixStatsAccumulator>(x[i])-avg;
     *mean=static_cast<double>(avg+correction/n);
     for (std::size_t i=0;i<n;i++) {
         const double delta=x[i]-*mean;
@@ -36,11 +37,11 @@ extern "C" void seq_moments(const double* x, std::size_t n, double* mean, double
 // sparseMatrixStats uses the nonzero deviations followed by the contribution
 // of implicit zeros. This changes the ordering of tied ranks on sparse input.
 extern "C" void seq_sparse_moments(const double* nz, std::size_t k, std::size_t n, double* mean, double* sd) {
-    long double sum=0, ss=0;
+    MatrixStatsAccumulator sum=0, ss=0;
     for(std::size_t i=0;i<k;++i) sum+=nz[i];
     *mean=static_cast<double>(sum/n);
     for(std::size_t i=0;i<k;++i) {
-        const long double d=nz[i]-*mean;
+        const MatrixStatsAccumulator d=nz[i]-*mean;
         #if defined(__aarch64__) || defined(__FMA__)
         ss=std::fma(d,d,ss);
 #else
@@ -48,7 +49,7 @@ extern "C" void seq_sparse_moments(const double* nz, std::size_t k, std::size_t 
 #endif
     }
     #if defined(__aarch64__) || defined(__FMA__)
-    ss=std::fma(static_cast<long double>((n-k)*(*mean)),static_cast<long double>(*mean),ss);
+    ss=std::fma(static_cast<MatrixStatsAccumulator>((n-k)*(*mean)),static_cast<MatrixStatsAccumulator>(*mean),ss);
 #else
     ss+=(n-k)*(*mean)*(*mean);
 #endif
