@@ -22,7 +22,8 @@ binary_csv <- function(path, nsig, ncell) {
     py <- file.path(dir,"decode.py")
     writeLines(c("import csv,sys,struct", "with open(sys.argv[1]) as f, open(sys.argv[2],'wb') as out:", "    rows=csv.reader(f); next(rows)", "    for r in rows: out.write(struct.pack('<'+'d'*(len(r)-1), *map(float,r[1:])))"),py)
     temp <- file.path(dir,"binary")
-    stopifnot(system2("python3",shQuote(c(py,path,temp))) == 0L)
+    python <- if (.Platform$OS.type == "windows") "python" else "python3"
+    stopifnot(system2(python,shQuote(c(py,path,temp))) == 0L)
     matrix(readBin(temp,"double",n=nsig*ncell,size=8,endian="little"),ncol=nsig,byrow=TRUE)
 }
 run <- function(m, sets, label) {
@@ -51,6 +52,9 @@ set.seed(834)
 case <- function(m) {dimnames(m)<-list(sprintf("g%03d",seq_len(nrow(m))),sprintf("cell-%04d",seq_len(ncol(m))));m}
 m <- case(matrix(c(1,2,0,4,5,8,7,9,0,2,3,4,2,0,1),5))
 run(m,list(Sig=c("g001","g003")),"Upstream example")
+# With 19 equivalent gene ranks MSVC and libstdc++ choose different permutations.
+tied <- case(matrix(rep(0:2, each=19L), nrow=19L))
+run(tied,list(First="g001"),"Nineteen tied genes")
 m <- case(matrix(rnorm(200L*37L),200L))
 sets <- list(Three=rownames(m)[c(2,9,44)], Broad=rownames(m)[1:72], Absent="NO_HIT", All=rownames(m), Mixed=c("g005","g005","ABSENT"), Case="G005")
 run(m,sets,"Continuous")
@@ -58,6 +62,58 @@ m <- case(matrix(rpois(101L*81L,0.4),101L))
 m[4:18,] <- m[rep(1L,15),]; m[19,] <- 4
 run(m,sets,"Ties, zeros and constant genes")
 run(m[,seq(2,80,2)],sets,"Rescored gate")
+library(sparseMatrixStats)
+write_10x <- function(sp, folder, genes_file = NULL) {
+    dir.create(folder)
+    Matrix::writeMM(sp, file.path(folder, "matrix.mtx"))
+    destination <- file.path(folder, "genes.tsv")
+    if (is.null(genes_file)) {
+        writeLines(paste(seq_len(nrow(sp)), rownames(sp), sep = "\t"), destination)
+    } else {
+        stopifnot(file.copy(genes_file, destination))
+    }
+    writeLines(colnames(sp), file.path(folder, "barcodes.tsv"))
+}
+
+check_sparse <- function(sp, sets, folder, label) {
+    gmt <- file.path(dir, "sparse.gmt")
+    writeLines(vapply(names(sets), function(s) paste(c(s, "Reference", sets[[s]]),
+                                                     collapse = "\t"), character(1)), gmt)
+    compare <- function(matrix, input, scaled, description) {
+        ref <- as.data.frame(reference(matrix, sets, minmax = scaled))
+        output <- file.path(dir, "sparse.csv")
+        flags <- if (!scaled) "--raw"
+        stopifnot(system2(studio, c("--score", shQuote(input), shQuote(gmt),
+                                    shQuote(output), flags)) == 0L)
+        ids <- read.csv(output, colClasses = c("character", rep("NULL", length(sets))))[[1]]
+        stopifnot(identical(ids, ref$id), identical(ids, colnames(matrix)))
+        expected <- as.matrix(ref[, -1L, drop = FALSE])
+        actual <- binary_csv(output, length(sets), ncol(matrix))
+        stopifnot(identical(unname(is.nan(expected)), unname(is.nan(actual))))
+        error <- max(abs(expected - actual), na.rm = TRUE)
+        cat(sprintf("%s: %d cells x %d sets (%s), max absolute error %.17g\n",
+                    description, ncol(matrix), length(sets), if (scaled) "scaled" else "raw", error))
+        stopifnot(error == 0)
+        actual
+    }
+    compare(sp, folder, FALSE, label)
+    scaled <- compare(sp, folder, TRUE, label)
+    inside <- which(scaled[, 1] < 0.5 & scaled[, 2] < 0.5)
+    stopifnot(length(inside) > 1L, length(inside) < ncol(sp))
+    subset <- sp[, inside, drop = FALSE]
+    gated_dir <- tempfile("gate-", tmpdir = dir)
+    write_10x(subset, gated_dir, file.path(folder, "genes.tsv"))
+    compare(subset, gated_dir, TRUE, paste(label, "gated"))
+    invisible(NULL)
+}
+
+# Pass the tied counts through the 10x reader as a sparse matrix. Implicit
+# zeros use a different variance calculation in the Bioconductor reference.
+sp <- Matrix::Matrix(m, sparse = TRUE)
+folder <- file.path(dir, "synthetic-10x")
+write_10x(sp, folder)
+check_sparse(sp, sets[c("Three", "Broad", "Absent", "Mixed")], folder, "Sparse 10x")
+
 if(length(args)>=3 && nzchar(args[3])) {
     gene <- read.delim(file.path(args[3],"genes.tsv"),header=FALSE)[,2]
     ids <- readLines(file.path(args[3],"barcodes.tsv"))
@@ -67,34 +123,7 @@ if(length(args)>=3 && nzchar(args[3])) {
     pbmc <- read.delim(file.path(dirname(dirname(normalizePath(sub("^--file=","",grep("^--file=",commandArgs(FALSE),value=TRUE)[1])))),"crates/seqtometry-studio/assets/pbmc.tsv"))
     sets <- setNames(strsplit(pbmc$value,","),pbmc$name)
     run(m,sets,"PBMC dense counts")
-    library(sparseMatrixStats)
     sp <- as(sp,"CsparseMatrix")
     dimnames(sp)<-list(gene,ids)
-    sf <- file.path(dir,"real.gmt")
-    writeLines(vapply(names(sets),function(s) paste(c(s,"PBMC",sets[[s]]),collapse="\t"),character(1)),sf)
-    for (scaled in c(FALSE,TRUE)) {
-        rt <- system.time(ref <- reference(sp,sets,minmax=scaled))
-        path <- file.path(dir,"sparse.csv")
-        st <- system.time(stopifnot(system2(studio,c("--score",shQuote(args[3]),shQuote(sf),shQuote(path),if(!scaled)"--raw"))==0L))
-        a <- binary_csv(path,length(sets),length(ids))
-        b <- as.matrix(as.data.frame(ref)[,-1L])
-        stopifnot(identical(unname(is.nan(a)),unname(is.nan(b))))
-        err <- max(abs(a-b),na.rm=TRUE)
-        cat(sprintf("Full sparse PBMC: %d cells x %d sets (%s), max error %.17g; R %.2fs; Studio %.2fs\n",ncol(sp),length(sets),if(scaled)"scaled" else "raw", err,rt[["elapsed"]],st[["elapsed"]]))
-        stopifnot(err == 0)
-        if (scaled) {
-            inside <- which(b[,1] < 0.5 & b[,2] < 0.5)
-            stopifnot(length(inside)>1L, length(inside)<ncol(sp))
-            subset <- sp[,inside,drop=FALSE]; gd <- file.path(dir,"gated");dir.create(gd)
-            Matrix::writeMM(subset,file.path(gd,"matrix.mtx"))
-            file.copy(file.path(args[3],"genes.tsv"),gd)
-            writeLines(ids[inside],file.path(gd,"barcodes.tsv"))
-            gated <- as.matrix(as.data.frame(reference(subset,sets))[,-1L])
-            stopifnot(system2(studio,c("--score",shQuote(gd),shQuote(sf),shQuote(path)))==0L)
-            got <- binary_csv(path,length(sets),length(inside))
-            gate_error <- max(abs(gated-got),na.rm=TRUE)
-            stopifnot(identical(unname(is.nan(gated)),unname(is.nan(got))),gate_error==0)
-            cat(sprintf("Gated sparse PBMC: %d cells x %d sets, max error %.17g\n",length(inside),length(sets),gate_error))
-        }
-    }
+    check_sparse(sp, sets, args[3], "Full sparse PBMC")
 }
