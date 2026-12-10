@@ -55,7 +55,10 @@ jobs:
           git -C reference-seqtometry checkout --detach 34e40dea9d32e368031e7d9961ce49696874dbbe
       - name: Compare Linux scores against released Seqtometry 1.2.0
         if: runner.os == 'Linux'
-        run: Rscript --vanilla scripts/check_seqtometry_reference.R target/debug/seqtometry-studio reference-seqtometry
+        run: |
+          # Ubuntu's RcppArmadillo selects C++11; the released score kernel uses std::greater<>.
+          printf '%s\n' 'CXX11STD = -std=gnu++17' > "$RUNNER_TEMP/reference.Makevars"
+          R_MAKEVARS_USER="$RUNNER_TEMP/reference.Makevars" Rscript --vanilla scripts/check_seqtometry_reference.R target/debug/seqtometry-studio reference-seqtometry
       - name: Compare Windows scores against released Seqtometry 1.2.0
         if: runner.os == 'Windows'
         shell: pwsh
