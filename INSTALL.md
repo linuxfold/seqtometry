@@ -62,6 +62,8 @@ $studio = (Resolve-Path .\target\x86_64-pc-windows-gnu\release\seqtometry-studio
 & $studio
 ```
 
+#### MAGIC on Windows
+
 For MAGIC, install 64-bit R and its packages. In an R console, run:
 
 ```r
@@ -88,7 +90,11 @@ cargo +stable build --locked --release -p seqtometry-studio
 ./target/release/seqtometry-studio
 ```
 
-The headless CLI and MCP server can also run without a desktop session. For an Ubuntu 24.04 installation that uses MAGIC, install the distro's R packages:
+The headless CLI and MCP server can also run without a desktop session.
+
+#### MAGIC on Linux
+
+For an Ubuntu 24.04 installation that uses MAGIC, install the distro's R packages.
 
 ```bash
 sudo apt-get install r-base r-cran-matrix r-cran-rspectra r-cran-rcpphnsw r-bioc-matrixgenerics r-bioc-sparsematrixstats
