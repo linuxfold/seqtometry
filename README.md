@@ -4,11 +4,11 @@ A standalone desktop app for scoring gene signatures and gating single cells in 
 
 ## Install with your agent
 
-Give your local coding agent this prompt:
+Copy this prompt into an agent that can install software on your computer.
 
-> Install Seqtometry Studio for me from https://github.com/linuxfold/seqtometry on the main branch. Follow INSTALL.md for my operating system, build the desktop app, and verify the installed app and its agent interface. Tell me where the app is and which commit you installed.
+> Install the latest stable Seqtometry Studio release from https://github.com/linuxfold/seqtometry/releases/latest for my operating system and CPU. Use the prebuilt download and the installation guide at https://github.com/linuxfold/seqtometry/blob/main/INSTALL.md. Verify the archive and the release’s test script against SHA256SUMS before using either. Install in my user account, preserve any existing versions, and test the installed copy: check its version and agent schema, score the example cells, save and reopen a gate, and verify its members. Run the desktop check if a display is available. Tell me the installed path, version, and which checks passed.
 
-[Installation guide](INSTALL.md) · [Desktop workflows](crates/seqtometry-studio/README.md) · [Agent and MCP interface](crates/seqtometry-studio/AGENT_API.md)
+Version 0.1.0 has downloads for **macOS on Apple Silicon**, **Windows x64**, and **Linux x64 and ARM64**. The same executable runs the desktop app, CLI, and agent interface. [Latest release](https://github.com/linuxfold/seqtometry/releases/latest) · [Installation guide](INSTALL.md) · [Desktop workflows](crates/seqtometry-studio/README.md) · [Agent and MCP interface](crates/seqtometry-studio/AGENT_API.md)
 
 ## Work with a sample
 

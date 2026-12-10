@@ -1,18 +1,48 @@
 # Install Seqtometry Studio
 
-## Give this prompt to your agent
+## Install a published build
 
-```text
-Install Seqtometry Studio for my operating system. Clone main from https://github.com/linuxfold/seqtometry.git into a new directory and follow INSTALL.md at that revision. Build the native desktop application for my platform. Preserve any existing installations. Verify the source revision, CLI version, agent interface, and desktop launch. Verify MAGIC if I need it. Report the application path, executable path, commit and verification results.
+Copy the [agent prompt in the README](README.md#install-with-your-agent), or follow the steps below. All release downloads are public. The desktop, CLI and agent interface are in the same archive. [Latest stable release](https://github.com/linuxfold/seqtometry/releases/latest)
+
+### Choose the archive
+
+Open the latest stable release and keep its tag for every download. If the tag is `v0.1.0`, the archive names below use `0.1.0` as the version. Use the CPU architecture of the machine that will run Studio. On macOS, **About This Mac** shows the chip even when a terminal is running under Rosetta. On Linux, run `uname -m`. On Windows, check **Settings → System → About → System type**.
+
+| Platform and CPU | Release archive suffix | Installed executable |
+| --- | --- | --- |
+| macOS 11+, Apple Silicon | `-macos-arm64.zip` | `Seqtometry Studio.app/Contents/MacOS/seqtometry-studio` |
+| Windows, Intel or AMD x64 | `-windows-x86_64.zip` | `seqtometry-studio.exe` |
+| Linux, Intel or AMD x64 | `-linux-x86_64.tar.gz` | `seqtometry-studio/seqtometry-studio` |
+| Linux, 64-bit ARM | `-linux-aarch64.tar.gz` | `seqtometry-studio/seqtometry-studio` |
+
+The Linux archives target glibc 2.35 or later, as supplied by Ubuntu 22.04 and Debian 12. The desktop needs an X11 or Wayland session and a graphics driver. Check the libc version with `getconf GNU_LIBC_VERSION`.
+
+Intel Mac builds of 0.1.0 differed from the R reference on tied gene expression. The macOS download supports Apple Silicon only.
+
+### Verify and install
+
+1. Download the matching archive, `check_native_studio.py`, and `SHA256SUMS` from the **same release**. Compute the SHA-256 of both the archive and the script. Compare each full hash with the line for its exact filename in `SHA256SUMS`. On macOS use `shasum -a 256 FILE`, on Linux use `sha256sum FILE`, and in PowerShell use `Get-FileHash -Algorithm SHA256 -LiteralPath FILE`. If either hash differs, stop before extraction or execution.
+2. Extract to a new, version-specific location in your account. On macOS, use Archive Utility or `ditto -x -k ARCHIVE DESTINATION` to preserve the app bundle, then place the app in a versioned folder under `~/Applications`. On Windows, use **Extract All** or `Expand-Archive` to install under `%LOCALAPPDATA%\Programs\Seqtometry Studio\VERSION`. On Linux, use `tar -xzf ARCHIVE -C DESTINATION` in a versioned directory under `~/.local/opt`. Keep the extracted files together.
+3. Run the installed executable with `--version` and check that its version matches the release. Run `agent schema` and check that the JSON contains `properties.api_version.const` equal to `1` for Studio 0.1.0.
+4. Run the downloaded verification script with Python 3 and the **absolute path to the installed executable**. In a desktop session, include `--gui` to render and check a screenshot. On a headless machine, omit that flag and report that desktop rendering was skipped.
+
+```sh
+python3 check_native_studio.py "/absolute/path/to/seqtometry-studio" --gui
 ```
 
-Choose your platform below. The desktop application, CLI and MCP server share one executable. Windows and Linux source builds use a local R installation for MAGIC. Scoring, manual gating, QC and normalization run in the native executable.
+```powershell
+py -3 check_native_studio.py "C:\path\to\seqtometry-studio.exe" --gui
+```
 
-- [Windows x64](#windows-x64)
-- [Linux](#linux)
-- [macOS](#macos)
+The check uses temporary data. It scores six cells, creates an interval gate, reopens the saved project, and verifies that the selected barcodes are `003, 004, 005, 006`. It exits with an error if verification fails. To test MAGIC too, add `--magic`. The macOS app bundles R. For Windows and Linux, install R and the [Windows](#windows-x64) or [Linux](#linux) MAGIC dependencies below first. Ordinary scoring, gating, QC and normalization run in the executable.
 
-## Windows x64
+The macOS 0.1.0 app is ad hoc signed and has not been notarized. If macOS requests approval after your first launch, review the alert in **System Settings → Privacy & Security**. For a restricted machine, follow the local software approval process.
+
+## Build from source
+
+For a source build, use the platform instructions below. To reproduce a published release, substitute its tag for `main` in the clone command.
+
+### Windows x64
 
 Install Git for Windows, rustup, and x64 Rtools45. Rtools provides the GNU C++ compiler used by Windows R 4.6. Studio preserves input order for equal gene ranks to match the released Windows Seqtometry 1.2.0 package. The desktop plot uses a graphics driver that supports Direct3D 12 or Vulkan. [Rust installation](https://rust-lang.org/tools/install/) · [Rtools45](https://cran.r-project.org/bin/windows/Rtools/rtools45/rtools.html)
 
@@ -32,8 +62,6 @@ $studio = (Resolve-Path .\target\x86_64-pc-windows-gnu\release\seqtometry-studio
 & $studio
 ```
 
-Successful Windows CI runs provide a tested `seqtometry-studio-windows-x64` artifact. Extract it and run `seqtometry-studio.exe`. [Windows and Linux builds](https://github.com/linuxfold/seqtometry/actions/workflows/native-platforms.yml)
-
 For MAGIC, install 64-bit R and its packages. In an R console, run:
 
 ```r
@@ -45,7 +73,7 @@ file.path(R.home("bin"), "Rscript.exe")
 
 If `Rscript.exe` is outside your PATH, set `SEQTOMETRY_RSCRIPT` to the full path printed above. Set it in your Windows **user environment variables** for launches from Explorer, or in PowerShell for the current session before launching Studio. [R for Windows](https://cran.r-project.org/bin/windows/base/) · [Bioconductor installation](https://bioconductor.org/install/)
 
-## Linux
+### Linux
 
 Use stable Rust and a C++ compiler. The desktop interface runs in an X11 or Wayland session with a working graphics driver. The file picker uses the desktop's XDG portal. On Ubuntu 24.04 or Debian 12, install the build dependencies and the portal backend for your desktop. For example:
 
@@ -68,9 +96,9 @@ sudo apt-get install r-base r-cran-matrix r-cran-rspectra r-cran-rcpphnsw r-bioc
 
 You can select a specific R installation by setting `SEQTOMETRY_RSCRIPT` to its Rscript executable. To verify scoring, saved gates, the desktop renderer, and a full MAGIC preprocessing round trip, run `python3 scripts/check_native_studio.py ./target/release/seqtometry-studio --gui --magic` from a desktop session. The same check runs on Windows with `py -3` and the path to the `.exe`. [Rust installation](https://www.rust-lang.org/tools/install) · [Desktop framework dependencies](https://docs.rs/eframe/0.31.1/eframe/)
 
-## macOS
+### macOS
 
-### Check the build tools
+#### Check the build tools
 
 Use a native macOS shell and a CRAN R framework for your Mac's architecture. Install Apple's Command Line Tools with `xcode-select --install` if needed, then finish the macOS installer. Install Rust stable with rustup and the full CRAN macOS installer for R. The packaging script uses Apple's Python 3.9 or later at `/usr/bin/python3`. [Rust installation](https://www.rust-lang.org/tools/install) · [CRAN R for macOS](https://cran.r-project.org/bin/macosx/)
 
@@ -91,7 +119,7 @@ cargo --version
 "$SEQTOMETRY_BUILD_RSCRIPT" --vanilla -e 'cat(R.version.string, R.version$platform, R.home(), sep="\n")'
 ```
 
-### Clone and prepare R
+#### Clone and prepare R
 
 Keep the checkout clean so the application records the exact commit. The commands create a fresh build directory and put newly installed R packages beside the checkout.
 
@@ -118,7 +146,7 @@ stopifnot(all(available(c(cran, bioc))))
 RSCRIPT
 ```
 
-### Build and install
+#### Build and install
 
 The script builds the locked Rust release, bundles the R runtime, runs its numerical checks, and applies an ad hoc macOS code signature. The resulting `dist/Seqtometry Studio.app` can run directly. These commands also install it in your Applications folder. If that name is taken, they create a separate directory for the new build.
 
@@ -135,7 +163,7 @@ fi
 /usr/bin/ditto "$built_app" "$app"
 ```
 
-### Verify the installed copy
+#### Verify the installed copy
 
 ```bash
 studio="$app/Contents/MacOS/seqtometry-studio"
