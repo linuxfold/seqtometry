@@ -28,7 +28,7 @@ jobs:
         run: |
           stopifnot(R.version$arch == "x86_64")
           options(repos = c(CRAN = "https://cloud.r-project.org"))
-          pkgs <- c("RSpectra", "RcppHNSW", "BiocManager")
+          pkgs <- c("RSpectra", "RcppHNSW", "BiocManager", "Rcpp", "checkmate", "data.table", "future.apply")
           install.packages(pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly=TRUE)], type="binary")
           BiocManager::install(c("MatrixGenerics", "sparseMatrixStats"), ask=FALSE, update=FALSE, type="binary")
           stopifnot(all(vapply(c(pkgs, "Matrix", "MatrixGenerics", "sparseMatrixStats"), requireNamespace, logical(1), quietly=TRUE)))
@@ -53,6 +53,19 @@ jobs:
           "$binary" agent schema | python3 -c 'import json, sys; assert json.load(sys.stdin)["properties"]["api_version"]["const"] == 1'
           python3 scripts/check_native_studio.py "$binary" --gui --magic
           shasum -a 256 "$RUNNER_TEMP/intel.zip"
+      - name: Compare dense, tied, sparse and rescored gates with released Seqtometry 1.2.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          git clone --single-branch --branch RELEASE_3_24 https://git.bioconductor.org/packages/Seqtometry reference
+          git -C reference checkout --detach 34e40dea9d32e368031e7d9961ce49696874dbbe
+          # Use the same Armadillo tie ordering as the documented macOS reference.
+          curl --fail --silent --show-error --location --retry 3 -O https://cran.r-project.org/src/contrib/Archive/RcppArmadillo/RcppArmadillo_14.0.2-1.tar.gz
+          echo '9b728aab93f04a46891208ee0f15824a69fe5f91f6108d0d23101a98450c46f9  RcppArmadillo_14.0.2-1.tar.gz' | shasum -a 256 --check
+          rhome="$(R RHOME)"
+          export R_MAKEVARS_USER="$RUNNER_TEMP/reference.Makevars"
+          printf 'FLIBS = %s/lib/libgfortran.5.dylib %s/lib/libquadmath.0.dylib\n' "$rhome" "$rhome" > "$R_MAKEVARS_USER"
+          Rscript --vanilla -e 'install.packages("RcppArmadillo_14.0.2-1.tar.gz", repos=NULL, type="source"); stopifnot(packageVersion("RcppArmadillo") == "14.0.2.1")'
+          Rscript --vanilla "$GITHUB_WORKSPACE/scripts/check_seqtometry_reference.R" "$RUNNER_TEMP/reopened/Seqtometry Studio.app/Contents/MacOS/seqtometry-studio" "$RUNNER_TEMP/reference"
       - uses: actions/upload-artifact@v4
         with:
           name: seqtometry-studio-macos-x86_64
