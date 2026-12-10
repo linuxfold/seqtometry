@@ -1,0 +1,70 @@
+name: Linux release downloads
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Studio commit or tag to package
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Package and verify Linux ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-22.04
+          - arch: aarch64
+            runner: ubuntu-22.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - name: Check out packaging tools
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: tools
+      - name: Check out the application revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          path: source
+      - name: Install native build and display libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config libwayland-dev libxkbcommon-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxi6 libxcursor1 libx11-xcb1 libxkbcommon-x11-0 libvulkan1 mesa-vulkan-drivers xvfb xauth
+      - name: Build the locked release
+        working-directory: source
+        run: cargo +stable build --release --locked -p seqtometry-studio
+      - name: Package and verify the extracted desktop app
+        run: |
+          python3 tools/scripts/package_seqtometry_linux.py source downloads
+          mkdir installed
+          tar -xzf downloads/*.tar.gz -C installed
+          cd installed/seqtometry-studio
+          getconf GNU_LIBC_VERSION
+          file seqtometry-studio
+          ldd seqtometry-studio
+          readelf --version-info --wide seqtometry-studio | grep -oE 'GLIBC_[0-9.]+' | sort -Vu | tail -1
+          ./seqtometry-studio --version
+          ./seqtometry-studio agent schema | python3 -c 'import json,sys; assert json.load(sys.stdin)["properties"]["api_version"]["const"] == 1'
+          xvfb-run -a python3 check_native_studio.py ./seqtometry-studio --gui
+      - name: Verify raw 10x, MAGIC, and reopened gates with system R
+        run: |
+          docker run --rm -v "$PWD/installed/seqtometry-studio:/studio:ro" -w /studio ubuntu:24.04 bash -euc '
+            apt-get update -qq
+            DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 libxkbcommon0 libwayland-client0 libx11-6 libxcb1 libegl1 r-base-core r-cran-matrix r-cran-rspectra r-cran-rcpphnsw r-bioc-matrixgenerics r-bioc-sparsematrixstats
+            python3 check_native_studio.py ./seqtometry-studio --magic'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-${{ matrix.arch }}
+          path: downloads/*.tar.gz
+          if-no-files-found: error
+          compression-level: 0
