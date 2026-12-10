@@ -4,7 +4,7 @@ use seqtometry_studio::{
     input::extension,
     library::{self, Signature},
     preprocess::Options,
-    project::{Gate, Project, Region},
+    project::{Gate, PrismGate, Project, Region},
     score::Population,
     workflow,
 };
@@ -49,16 +49,36 @@ enum SuggestionRef {
 #[derive(Deserialize)]
 #[serde(tag = "shape", rename_all = "snake_case", deny_unknown_fields)]
 enum Geometry {
-    Box { bounds: [f64; 4] },
-    Ellipse { bounds: [f64; 4] },
-    Polygon { points: Vec<[f32; 2]> },
-    Interval { bounds: [f64; 2] },
-    BelowBoth { bounds: [f64; 2] },
+    Box {
+        bounds: [f64; 4],
+    },
+    Ellipse {
+        bounds: [f64; 4],
+    },
+    Polygon {
+        points: Vec<[f32; 2]>,
+    },
+    Interval {
+        bounds: [f64; 2],
+    },
+    BelowBoth {
+        bounds: [f64; 2],
+    },
+    Prism {
+        right: [f64; 3],
+        up: [f64; 3],
+        footprint: Vec<[f64; 2]>,
+        depth: Option<[f64; 2]>,
+    },
 }
 
 impl Geometry {
-    fn region(self) -> Region {
-        match self {
+    fn region(self, z: Option<usize>) -> Result<Region> {
+        ensure!(
+            matches!(self, Self::Prism { .. }) || z.is_none(),
+            "Only a 3D prism uses z"
+        );
+        Ok(match self {
             Self::Box { bounds } => Region::Box(bounds),
             Self::Ellipse { bounds } => Region::Ellipse(bounds),
             Self::Polygon { points } => Region::Polygon(
@@ -69,7 +89,19 @@ impl Geometry {
             ),
             Self::Interval { bounds } => Region::Interval(bounds),
             Self::BelowBoth { bounds } => Region::BelowBoth(bounds),
-        }
+            Self::Prism {
+                right,
+                up,
+                footprint,
+                depth,
+            } => Region::Volume(PrismGate {
+                z: z.context("A 3D prism requires z")?,
+                right,
+                up,
+                footprint,
+                depth,
+            }),
+        })
     }
 }
 
@@ -81,6 +113,14 @@ fn describe_region(region: &Region) -> Value {
         Region::BelowBoth(b) => json!({"shape":"below_both","bounds":b}),
         Region::Polygon(p) => {
             json!({"shape":"polygon","points":p.iter().map(|q|[q.x,q.y]).collect::<Vec<_>>()})
+        }
+        Region::Volume(v) => {
+            let mut region =
+                json!({"shape":"prism","right":v.right,"up":v.up,"footprint":v.footprint});
+            if let Some(bounds) = v.depth {
+                region["depth"] = json!(bounds);
+            }
+            region
         }
     }
 }
@@ -143,6 +183,7 @@ enum Step {
         parent: Option<Reference>,
         x: Reference,
         y: Option<Reference>,
+        z: Option<Reference>,
         region: Geometry,
         reason: Option<String>,
     },
@@ -448,10 +489,14 @@ impl Session {
             .iter()
             .enumerate()
             .map(|(id, g)| {
-                json!({
+                let mut gate = json!({
                     "id":id, "name":g.name, "parent":pop_name(g.parent), "cells":g.rows.len(),
                     "x":p.sets[g.x].name, "y":p.sets[g.y].name, "region":describe_region(&g.region)
-                })
+                });
+                if let Region::Volume(v) = &g.region {
+                    gate["z"] = json!(p.sets[v.z].name);
+                }
+                gate
             })
             .collect();
         let prep = p.preparation.as_ref().map(|r| json!({
@@ -460,7 +505,7 @@ impl Session {
         }));
         json!({"dataset":p.matrix.name,"cells":p.matrix.ids.len(),"genes":p.matrix.genes.len(),
             "species":library::species_from_symbols(&p.matrix),"signature_count":p.sets.len(),
-            "population":pop_name(p.selected),"gates":gates,"preparation":prep})
+            "population":pop_name(p.selected),"gates":gates,"preparation":prep,"view_3d":p.view_3d})
     }
 
     fn step(&mut self, step: Step, output: Option<&PendingFile>) -> Result<Value> {
@@ -685,6 +730,7 @@ impl Session {
                         parent: Some(Reference::Name("root".into())),
                         x: signature,
                         y: None,
+                        z: None,
                         region: Geometry::Interval {
                             bounds: [calibration.threshold, 1.],
                         },
@@ -703,33 +749,42 @@ impl Session {
                 parent,
                 x,
                 y,
+                z,
                 region,
                 reason,
             } => {
                 let parent = population_id(&self.project, parent.as_ref())?;
                 self.project.validate_gate_name(parent, None, &name)?;
                 let x = signature_id(&self.project, &x)?;
-                let region = region.region();
+                let z = z
+                    .as_ref()
+                    .map(|axis| signature_id(&self.project, axis))
+                    .transpose()?;
+                let region = region.region(z)?;
                 let y = match (&region, y) {
                     (Region::Interval(_), None) => x,
                     (Region::Interval(_), Some(_)) => bail!("An interval uses only x; omit y"),
                     (_, Some(y)) => signature_id(&self.project, &y)?,
-                    (_, None) => bail!("A biaxial gate requires y"),
+                    (_, None) => bail!("This gate requires y"),
                 };
-                self.score(parent, &[x, y], true)?;
+                self.score(parent, &[x, y, z.unwrap_or(x)], true)?;
                 let c = self.columns.as_ref().unwrap();
-                let rows = region.members(
-                    &c.population.rows,
-                    &c.values[&(x, true)],
-                    &c.values[&(y, true)],
-                )?;
+                let (xs, ys) = (&c.values[&(x, true)], &c.values[&(y, true)]);
+                let rows = match &region {
+                    Region::Volume(v) => {
+                        v.members(&c.population.rows, [xs, ys, &c.values[&(v.z, true)]])?
+                    }
+                    _ => region.members(&c.population.rows, xs, ys)?,
+                };
                 let id = self.project.gates.len();
                 let cells = rows.len();
                 if let Some(reason) = &reason {
                     set_name(reason)?;
                     self.reasons.insert(id, reason.clone());
                 }
-                self.project.set_axes_for(parent, [x, y]);
+                if z.is_none() {
+                    self.project.set_axes_for(parent, [x, y]);
+                }
                 self.project.gates.push(Gate {
                     name: name.clone(),
                     parent,
@@ -983,7 +1038,46 @@ pub fn schema() -> Value {
             )],
             &["points"],
         ),
+        tagged(
+            "shape",
+            "prism",
+            "A polygon drawn in a frozen 3D projection. Subtract 0.5 from each scaled X/Y/Z score, then take dot products with the orthonormal right and up vectors for footprint coordinates. Depth is the dot product with right cross up. Omit depth to include the full thickness. Footprint edges and depth limits are inclusive.",
+            vec![
+                ("right", coordinates(3)),
+                ("up", coordinates(3)),
+                (
+                    "footprint",
+                    json!({"type":"array","minItems":3,"items":coordinates(2)}),
+                ),
+                ("depth", coordinates(2)),
+            ],
+            &["right", "up", "footprint"],
+        ),
     ];
+    let mut gate = make(
+        "gate",
+        "Save original cell membership against scaled signature axes in its parent. The name must be unique within the parent. For a nested gate, set parent to the previous gate's ID or name. Optional reason is recorded in the receipt and same-session derived provenance. Active selection stays unchanged.",
+        vec![
+            ("parent", population()),
+            ("name", text()),
+            ("x", id()),
+            ("y", id()),
+            ("z", id()),
+            ("region", json!({"$ref":"#/$defs/region"})),
+            ("reason", text()),
+        ],
+        &["name", "x", "region"],
+    );
+    gate["allOf"] = json!([
+        {
+            "if":{"properties":{"region":{"properties":{"shape":{"const":"prism"}}}}},
+            "then":{"required":["z"]},"else":{"not":{"required":["z"]}}
+        },
+        {
+            "if":{"properties":{"region":{"properties":{"shape":{"const":"interval"}}}}},
+            "then":{"not":{"required":["y"]}},"else":{"required":["y"]}
+        }
+    ]);
     let loaders = vec![
         make(
             "open",
@@ -1086,19 +1180,7 @@ pub fn schema() -> Value {
             vec![("signature", id()), ("name", text())],
             &["signature", "name"],
         ),
-        make(
-            "gate",
-            "Save original cell membership against scaled signature axes in its parent. The name must be unique within the parent. For a nested gate, set parent to the previous gate's ID or name. Optional reason is recorded in the receipt and same-session derived provenance. Active selection stays unchanged.",
-            vec![
-                ("parent", population()),
-                ("name", text()),
-                ("x", id()),
-                ("y", id()),
-                ("region", json!({"$ref":"#/$defs/region"})),
-                ("reason", text()),
-            ],
-            &["name", "x", "region"],
-        ),
+        gate,
         make(
             "derive",
             "Derive ranked positive markers against the remaining cells of the target's parent or an explicit sibling gate. Shared cells are excluded from the comparison group. Each marker includes the mean expression and nonzero fraction in each group. Appends the named signature and optionally writes GMT. Default marker limit 30.",
@@ -1163,6 +1245,91 @@ mod tests {
         let matrix = dir.join("data.csv");
         fs::write(&matrix, "cell,A,B,C,D,E\nc0,10,9,1,1,0\nc1,9,10,2,1,0\nc2,1,1,10,8,0\nc3,1,2,8,10,1\nc4,2,1,9,9,9\nc5,11,8,1,2,2\n").unwrap();
         matrix
+    }
+
+    #[test]
+    fn nested_prism_matches_independent_depth_interval_and_replays_after_open() {
+        let tmp = tempfile::tempdir().unwrap();
+        let matrix = fixture(tmp.path());
+        let saved = tmp.path().join("volume.seqstudio");
+        let out = tmp.path().join("volume.csv");
+        let replayed_members = tmp.path().join("replay.csv");
+        let projected = json!({"shape":"prism","right":[1.,0.,0.],"up":[0.,1.,0.],
+            "footprint":[[-0.5,-0.5],[0.5,-0.5],[0.5,0.5],[-0.5,0.5]],"depth":[0.25,0.5]});
+        execute(json!({"api_version":1,"steps":[
+            {"op":"open","path":matrix},
+            {"op":"define_signature","name":"AB","genes":["A","B"]},
+            {"op":"define_signature","name":"A only","genes":["A"]},
+            {"op":"define_signature","name":"B only","genes":["B"]},
+            {"op":"define_signature","name":"C only","genes":["C"]},
+            {"op":"gate","name":"Parent","x":"AB","region":{"shape":"interval","bounds":[0.5,1]}},
+            {"op":"select","population":"Parent"},
+            {"op":"gate","name":"Top depth","x":"A only","y":"B only","z":"C only","region":projected},
+            {"op":"gate","name":"Control","x":"C only","region":{"shape":"interval","bounds":[0.75,1]}},
+            {"op":"members","population":"Top depth","csv":out},
+            {"op":"save","path":saved}
+        ]})).unwrap();
+        let project = Project::open(&saved).unwrap();
+        assert_eq!(project.selected, Some(0));
+        assert_eq!(project.gates[0].rows, [0, 1, 5]);
+        assert_eq!(project.gates[1].parent, Some(0));
+        let members = &project.gates[1].rows;
+        assert!(!members.is_empty() && members.len() < 3);
+        assert_eq!(*members, project.gates[2].rows);
+        assert_eq!(
+            fs::read_to_string(&out)
+                .unwrap()
+                .lines()
+                .skip(1)
+                .collect::<Vec<_>>(),
+            members
+                .iter()
+                .map(|&row| project.matrix.ids[row].as_str())
+                .collect::<Vec<_>>()
+        );
+        let reopened =
+            execute(json!({"api_version":1,"steps":[{"op":"open","path":saved},{"op":"inspect"}]}))
+                .unwrap();
+        let gate = &reopened["results"][1]["gates"][1];
+        assert_eq!(gate["region"], projected);
+        let replay = execute(json!({"api_version":1,"steps":[{"op":"open","path":saved},
+            {"op":"gate","name":"Replay","parent":gate["parent"],"x":gate["x"],"y":gate["y"],
+                "z":gate["z"],"region":gate["region"]},
+            {"op":"members","population":"Replay","csv":replayed_members}]}))
+        .unwrap();
+        assert_eq!(replay["results"][1]["cells"], members.len());
+        assert_eq!(fs::read(replayed_members).unwrap(), fs::read(out).unwrap());
+    }
+
+    #[test]
+    fn invalid_prism_does_not_publish_staged_outputs() {
+        let tmp = tempfile::tempdir().unwrap();
+        let path = fixture(tmp.path());
+        let saved = tmp.path().join("untouched.seqstudio");
+        let mut gate = json!({"op":"gate","name":"Volume","x":0,"y":1,"z":2,
+            "region":{"shape":"prism","right":[1,0,0],"up":[0,1,0],"footprint":[[0,0],[1,0],[0,1]]}});
+        for field in ["z", "y"] {
+            let mut invalid = gate.clone();
+            invalid.as_object_mut().unwrap().remove(field);
+            assert!(
+                execute(json!({"api_version":1,"steps":[{"op":"open","path":path},
+                {"op":"save","path":saved},invalid]}))
+                .is_err()
+            );
+        }
+        gate["region"]["up"] = json!([1, 0, 0]);
+        assert!(
+            execute(json!({"api_version":1,"steps":[{"op":"open","path":path},
+            {"op":"save","path":saved},gate]}))
+            .is_err()
+        );
+        gate["region"] = json!({"shape":"box","bounds":[0,1,0,1]});
+        assert!(
+            execute(json!({"api_version":1,"steps":[{"op":"open","path":path},
+            {"op":"save","path":saved},gate]}))
+            .is_err()
+        );
+        assert!(!saved.exists());
     }
 
     #[test]

@@ -19,6 +19,9 @@ use std::{
     sync::Arc,
 };
 
+mod prism;
+pub use prism::PrismGate;
+
 #[derive(Clone, Serialize, Deserialize)]
 pub enum Region {
     Box([f64; 4]),
@@ -26,10 +29,12 @@ pub enum Region {
     Polygon(Vec<PlotPoint>),
     Interval([f64; 2]),
     BelowBoth([f64; 2]),
+    Volume(PrismGate),
 }
 impl Region {
     fn valid(&self) -> bool {
         match self {
+            Self::Volume(prism) => prism.validate().is_ok(),
             Self::Box(b) | Self::Ellipse(b) => {
                 b.iter().all(|x| x.is_finite()) && b[0] < b[1] && b[2] < b[3]
             }
@@ -51,6 +56,10 @@ impl Region {
         }
     }
     pub fn members(&self, rows: &[usize], x: &[f64], y: &[f64]) -> Result<Vec<usize>> {
+        ensure!(
+            !matches!(self, Self::Volume(_)),
+            "A 3D gate requires Z scores"
+        );
         ensure!(self.valid(), "Draw a gate with nonzero area or width");
         ensure!(
             rows.len() == x.len() && rows.len() == y.len(),
@@ -183,7 +192,8 @@ impl Project {
                 g.parent.is_none_or(|p| p < i)
                     && g.x < self.sets.len()
                     && g.y < self.sets.len()
-                    && g.region.valid(),
+                    && g.region.valid()
+                    && !matches!(&g.region, Region::Volume(v) if v.z >= self.sets.len()),
                 "Invalid gate {}",
                 g.name
             );

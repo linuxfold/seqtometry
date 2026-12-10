@@ -157,3 +157,31 @@ fn optional_3d_view_roundtrips_independently_of_gate_axes_and_membership() {
         assert!(p.validate().unwrap_err().to_string().contains("3D view"));
     }
 }
+
+#[test]
+fn invalid_volume_geometry_or_z_axis_is_rejected_at_open() {
+    let mut p = tree();
+    let valid = PrismGate {
+        z: 0,
+        right: [0., 1., 0.],
+        up: [0., 0., 1.],
+        footprint: vec![[0., 0.], [0.5, 0.], [0., 0.5]],
+        depth: None,
+    };
+    let tmp = tempfile::tempdir().unwrap();
+    let path = tmp.path().join("invalid-volume.seqstudio");
+    for prism in [
+        PrismGate {
+            z: p.sets.len(),
+            ..valid.clone()
+        },
+        PrismGate {
+            depth: Some([0.2, 0.1]),
+            ..valid
+        },
+    ] {
+        p.gates[1].region = Region::Volume(prism);
+        p.save(&path).unwrap();
+        assert!(Project::open(&path).is_err());
+    }
+}
