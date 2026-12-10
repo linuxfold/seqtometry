@@ -29,7 +29,14 @@ Click a sample name to show all its cells, or a gate name to score that populati
 
 In **2D**, click the vertical Y selector beside the ticks or the horizontal X selector below the graph. The signature picker opens next to the selected axis. The same controls are also available above the graph. Search by signature name, source or gene. **Swap** exchanges the axes. Choosing **Cell count** for Y displays a histogram. Draw a rectangle, ellipse or polygon on a two-axis graph, drag an **X range** on either plot type, or use **Below both** to select cells below both score thresholds. Name and save the result to add it under the selected population. Selecting that gate before drawing another creates a nested gate. The **Population** menu lets you rename the selected gate or delete its branch. The confirmation shows how many descendants will be removed.
 
-Choose **3D** beside the population name to plot three signature scores from the same cells. Use the X, Y and Z selectors to change signatures. Drag the point cloud to rotate, scroll or pinch to zoom, and use **Reset view** to return to the starting orientation. The tree selects which population is scored. The plot reports how many cells have three finite scores and shows up to 12,000 of them. **View → Export plot…** saves the current projection and **Population → Export cells…** includes all cells in the population and the displayed score columns. The project saves the three signatures and the selected view. Switch back to **2D** to draw gates on the original X and Y axes.
+### Draw a 3D gate
+
+1. Select a sample or parent gate in the tree. Choose **3D** beside the population name and set **X**, **Y** and **Z** to the three signatures you want to compare.
+2. Choose **Orbit** and drag to find a useful view. Scroll or pinch to zoom. Choose **Rectangle** and drag opposite corners, or choose **Polygon** and click its vertices. Click the starting point or press Enter to close the polygon. Escape cancels a drawing.
+3. A gate extends through the cloud by default. To restrict it to a slice, turn on **Limit depth** before drawing. Adjust **Far** and **Near** along the viewing direction. The plotted cells update to show the slice.
+4. Name the gate and choose **Save gate**. It appears under its parent with a count and percentage. Its outline rotates with the cloud. Select the gate to analyze its cells or draw a child gate. Saving the project preserves the gate geometry and member IDs.
+
+The preview draws up to 12,000 cells. Studio evaluates a gate against **every cell in its parent** with finite scores on all three axes. **Population → Export cells…** exports the selected population. **View → Export plot…** saves the current projection. Switching between **2D** and **3D** animates the same cells between views and preserves each view’s signature choices.
 
 ## Signature workflow
 

@@ -14,6 +14,6 @@ Give your local coding agent this prompt:
 
 1. Use **File → Open samples…** for prepared matrices and projects, or **File → Open 10x folder…** to configure QC, normalization and MAGIC. **Help → Open example cells** opens a sample immediately.
 2. Select signatures on the graph axes. Draw a gate, name it, and select it in the sample tree to analyze its cells. The tree reports cell counts and the percentage of the immediate parent.
-3. Switch between 2D and 3D beside the population name. Save a self-contained `.seqstudio` project to return to the population later or share it with an agent.
+3. Choose **3D** beside the population name to rotate three signature scores. Draw a rectangle or polygon directly on the cloud, optionally limit its depth, then name and save the gate. Switch back to **2D** to see the original axes. Save a self-contained `.seqstudio` project to return to the population later or share it with an agent.
 
 The included signature bank carries its own source and licensing information. [Data and software notices](crates/seqtometry-studio/assets/NOTICE.txt)

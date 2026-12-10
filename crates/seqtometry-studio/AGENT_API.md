@@ -40,7 +40,7 @@ This example opens a prepared PBMC project, draws the published double-negative 
 | `add_missing_defaults` | Append current defaults with names missing from the project. The receipt lists the new signature IDs and names. |
 | `score`, `members`, `qc_export` | Write score, barcode, or per-barcode QC tables. Scaled scores use the selected population as the reference. |
 | `apply_calibrated_gate` | Apply the named signature’s single-cell cutoff to all cells. The receipt includes held-out precision and recall. |
-| `gate`, `derive`, `save` | Create interval, biaxial, polygon or nested gates, rank markers against sibling gates or the rest of the parent, and persist the project. |
+| `gate`, `derive`, `save` | Create interval, biaxial, polygon, or 3D prism gates under any parent, rank markers against sibling gates or the rest of the parent, and persist the project. |
 
 Relative paths resolve against the working directory of the process. Use absolute paths when launching from an MCP client. Output parents must already exist. Choose new output names for each run. Studio stages outputs until all steps succeed and rejects existing destinations. Changes to gates and signatures stay in memory until a `save` step. Large cell tables go to files. The JSON receipt contains IDs, counts, ranking evidence and output paths.
 
@@ -112,3 +112,24 @@ Choose **Agent access… → Copy MCP configuration** or run `dist/seqtometry-st
 ```
 
 `seqtometry_inspect` takes a local path and returns a dataset summary. `seqtometry_workflow` accepts the same workflow object as the CLI. Results include structured JSON and text. Each connection runs one analysis at a time and accepts cancellation between steps. Studio supports the metadata-based 2026-07-28 protocol and initialization-based 2025 clients. [MCP stdio transport](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio)
+
+
+## Reproduce a gate drawn in 3D
+
+Run `inspect` on the saved project to get the gate's X, Y and Z signature names, parent and region. Pass those fields to a `gate` step to reproduce the geometry. Use `members` to export the ordered cell IDs. This example step selects cells in a rectangular projection and restricts their depth.
+
+```json
+{
+  "op": "gate", "name": "Helper-cell volume", "parent": "root",
+  "x": "T cell · CD4 sorted Th1", "y": "T cell · CD4 sorted Th2",
+  "z": "T cell · CD4 sorted Th17",
+  "region": {
+    "shape": "prism",
+    "right": [1, 0, 0], "up": [0, 1, 0],
+    "footprint": [[-0.4, -0.3], [0.1, -0.3], [0.1, 0.2], [-0.4, 0.2]],
+    "depth": [-0.25, 0.35]
+  }
+}
+```
+
+Coordinates are scaled signature scores centered on `[0.5, 0.5, 0.5]`. The footprint uses the saved orthonormal right and up vectors. Their cross product points toward the camera and defines the optional inclusive depth interval. Omit `depth` to include the full depth. Membership is calculated in the named parent population's score space.
