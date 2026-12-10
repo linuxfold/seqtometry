@@ -1,0 +1,61 @@
+name: Package Intel macOS release
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Source tag or commit
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.4.3'
+      - name: Install the Intel R runtime dependencies
+        shell: Rscript {0}
+        run: |
+          stopifnot(R.version$arch == "x86_64")
+          options(repos = c(CRAN = "https://cloud.r-project.org"))
+          pkgs <- c("RSpectra", "RcppHNSW", "BiocManager")
+          install.packages(pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly=TRUE)], type="binary")
+          BiocManager::install(c("MatrixGenerics", "sparseMatrixStats"), ask=FALSE, update=FALSE, type="binary")
+          stopifnot(all(vapply(c(pkgs, "Matrix", "MatrixGenerics", "sparseMatrixStats"), requireNamespace, logical(1), quietly=TRUE)))
+      - name: Build and exercise the release bundle
+        env:
+          RUSTUP_TOOLCHAIN: stable
+          MACOSX_DEPLOYMENT_TARGET: '11.0'
+        run: |
+          test "$(uname -m)" = x86_64
+          ./scripts/package_seqtometry_macos.sh
+          app="dist/Seqtometry Studio.app"
+          bin="$app/Contents/MacOS/seqtometry-studio"
+          test "$(lipo -archs "$bin")" = x86_64
+          test "$(/usr/libexec/PlistBuddy -c 'Print :StudioSourceRevision' "$app/Contents/Info.plist")" = "$(git rev-parse HEAD)"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "$RUNNER_TEMP/intel.zip"
+          mkdir "$RUNNER_TEMP/reopened"
+          ditto -x -k "$RUNNER_TEMP/intel.zip" "$RUNNER_TEMP/reopened"
+          installed="$RUNNER_TEMP/reopened/Seqtometry Studio.app"
+          codesign --verify --deep --strict "$installed"
+          binary="$installed/Contents/MacOS/seqtometry-studio"
+          "$binary" --version
+          "$binary" agent schema | python3 -c 'import json, sys; assert json.load(sys.stdin)["properties"]["api_version"]["const"] == 1'
+          python3 scripts/check_native_studio.py "$binary" --gui --magic
+          shasum -a 256 "$RUNNER_TEMP/intel.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seqtometry-studio-macos-x86_64
+          path: ${{ runner.temp }}/intel.zip
+          if-no-files-found: error
+          compression-level: 0
