@@ -19,23 +19,60 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential pkg-config libwayland-dev libxkbcommon-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxi6 libxcursor1 libx11-xcb1 libxkbcommon-x11-0 libvulkan1 mesa-vulkan-drivers xvfb xauth r-base r-cran-matrix r-cran-rspectra r-cran-rcpphnsw r-bioc-matrixgenerics r-bioc-sparsematrixstats
+          sudo apt-get install -y build-essential pkg-config libwayland-dev libxkbcommon-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxi6 libxcursor1 libx11-xcb1 libxkbcommon-x11-0 libvulkan1 mesa-vulkan-drivers xvfb xauth r-base r-cran-matrix r-cran-rspectra r-cran-rcpphnsw r-bioc-matrixgenerics r-bioc-sparsematrixstats r-cran-rcpparmadillo r-cran-checkmate r-cran-data.table r-cran-future.apply
       - uses: r-lib/actions/setup-r@v2
         if: runner.os == 'Windows'
         with:
-          r-version: release
-      - name: Install Windows MAGIC packages
+          r-version: '4.6'
+          rtools-version: '45'
+      - name: Install Windows MAGIC and reference scoring packages
         if: runner.os == 'Windows'
         shell: Rscript {0}
         run: |
           options(repos = c(CRAN = "https://cloud.r-project.org"))
-          install.packages(c("Matrix", "RSpectra", "RcppHNSW", "BiocManager"), type = "binary")
+          install.packages(c("Matrix", "RSpectra", "RcppHNSW", "RcppArmadillo", "checkmate", "data.table", "future.apply", "BiocManager"), type = "binary")
           BiocManager::install(c("MatrixGenerics", "sparseMatrixStats"), type = "binary", ask = FALSE, update = FALSE)
       - run: cargo +stable test --locked --workspace
+        if: runner.os == 'Linux'
       - run: cargo +stable build --locked -p seqtometry-studio
+        if: runner.os == 'Linux'
       - name: Exercise Linux scoring, gates, graphics and MAGIC
         if: runner.os == 'Linux'
         run: xvfb-run -a python3 scripts/check_native_studio.py target/debug/seqtometry-studio --gui --magic
-      - name: Exercise Windows scoring, gates, graphics and MAGIC
+      - name: Build and test Windows x64 with Rtools GCC
         if: runner.os == 'Windows'
-        run: python scripts/check_native_studio.py target/debug/seqtometry-studio.exe --gui --magic
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          . ./scripts/use_windows_rtools.ps1
+          rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal
+          cargo +stable-x86_64-pc-windows-gnu test --locked --workspace --release --target x86_64-pc-windows-gnu
+          cargo +stable-x86_64-pc-windows-gnu build --locked --release --target x86_64-pc-windows-gnu -p seqtometry-studio
+      - name: Get released Seqtometry 1.2.0 for reference scoring
+        shell: bash
+        run: |
+          git clone --single-branch --branch RELEASE_3_24 https://git.bioconductor.org/packages/Seqtometry reference-seqtometry
+          git -C reference-seqtometry checkout --detach 34e40dea9d32e368031e7d9961ce49696874dbbe
+      - name: Compare Linux scores against released Seqtometry 1.2.0
+        if: runner.os == 'Linux'
+        run: Rscript --vanilla scripts/check_seqtometry_reference.R target/debug/seqtometry-studio reference-seqtometry
+      - name: Compare Windows scores against released Seqtometry 1.2.0
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          Rscript --vanilla scripts/check_seqtometry_reference.R target/x86_64-pc-windows-gnu/release/seqtometry-studio.exe reference-seqtometry
+      - name: Stage and exercise Windows delivery
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          . ./scripts/use_windows_rtools.ps1
+          python scripts/package_seqtometry_windows.py
+          python scripts/check_native_studio.py dist/windows-x64/seqtometry-studio.exe --gui --magic
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Windows'
+        with:
+          name: seqtometry-studio-windows-x64
+          path: dist/windows-x64/
+          if-no-files-found: error
