@@ -31,11 +31,26 @@ extern "C" void seq_moments(const double* x, std::size_t n, double* mean, double
     const MatrixStatsAccumulator avg=sum/n;
     for (std::size_t i=0;i<n;i++) correction+=static_cast<MatrixStatsAccumulator>(x[i])-avg;
     *mean=static_cast<double>(avg+correction/n);
+#if defined(__MINGW32__) && defined(__x86_64__)
+    // Windows Rust threads can enter with 53-bit x87 precision. Base R uses
+    // the full 64-bit significand to average the squared deviations.
+    static_assert(__LDBL_MANT_DIG__ == 64, "The Windows scorer requires extended long double");
+    unsigned short saved_control;
+    __asm__ volatile("fnstcw %0" : "=m"(saved_control));
+    const unsigned short extended_control = saved_control | 0x0300;
+    __asm__ volatile("fldcw %0" : : "m"(extended_control) : "memory");
+#endif
     for (std::size_t i=0;i<n;i++) {
         const double delta=x[i]-*mean;
         deviations+=delta*delta;
     }
-    *sd=std::sqrt(static_cast<double>(deviations/n)*(static_cast<double>(n)/(n-1)));
+    const double mean_deviation = static_cast<double>(deviations/n);
+#if defined(__MINGW32__) && defined(__x86_64__)
+    // The second input completes the division and binary64 conversion before
+    // restoring this thread's original control word.
+    __asm__ volatile("fldcw %0" : : "m"(saved_control), "m"(mean_deviation) : "memory");
+#endif
+    *sd=std::sqrt(mean_deviation*(static_cast<double>(n)/(n-1)));
 }
 
 

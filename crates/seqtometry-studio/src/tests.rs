@@ -78,6 +78,52 @@ fn dense_gene_moments_match_matrixstats_for_tied_zeros() {
     assert_eq!(population.sds[0], 0.5773502691896258);
 }
 
+#[cfg(all(target_os = "windows", target_env = "gnu", target_arch = "x86_64"))]
+#[test]
+fn windows_dense_scoring_restores_the_rayon_workers_x87_precision() {
+    fn control_word() -> u16 {
+        let mut word = 0u16;
+        unsafe {
+            std::arch::asm!("fnstcw word ptr [{p}]", p = in(reg) &raw mut word,
+                            options(nostack, preserves_flags));
+        }
+        word
+    }
+
+    fn set_control_word(word: u16) {
+        unsafe {
+            std::arch::asm!("fldcw word ptr [{p}]", p = in(reg) &raw const word,
+                            options(nostack, preserves_flags));
+        }
+    }
+
+    struct RestoreControlWord(u16);
+    impl Drop for RestoreControlWord {
+        fn drop(&mut self) {
+            set_control_word(self.0);
+        }
+    }
+
+    let caller_word = control_word();
+    let pool = rayon::ThreadPoolBuilder::new().num_threads(1).build().unwrap();
+    let original = pool.install(|| {
+        let original = control_word();
+        let _restore_on_exit = RestoreControlWord(original);
+        // Emulate a standalone Windows worker with 53-bit precision and round-to-nearest.
+        let standalone_word = (original & !0x0f00) | 0x0200;
+        set_control_word(standalone_word);
+        let mut m = matrix();
+        m.cells = vec![vec![], vec![], vec![(0, 5.)]];
+        let population = Population::new(&Arc::new(m), vec![0, 1, 2]);
+        // For c(0, 0, 5), using 53 bits throughout would round this SD one ULP higher.
+        assert_eq!(population.sds[0], 2.8867513459481287);
+        assert_eq!(control_word(), standalone_word);
+        original
+    });
+    assert_eq!(pool.install(control_word), original);
+    assert_eq!(control_word(), caller_word);
+}
+
 #[cfg(any(target_os = "linux", all(target_os = "windows", target_env = "gnu")))]
 #[test]
 fn sparse_gene_moments_match_sparsematrixstats_for_implicit_zeros() {
