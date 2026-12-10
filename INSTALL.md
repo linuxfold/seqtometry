@@ -14,7 +14,7 @@ Choose your platform below. The desktop application, CLI and MCP server share on
 
 ## Windows x64
 
-Install Git for Windows, rustup, and x64 Rtools45. Rtools provides the GNU C++ compiler used by Windows R 4.6. Its sorting rules determine the reference score when genes have equal expression ranks. The desktop plot uses a graphics driver that supports Direct3D 12 or Vulkan. [Rust installation](https://rust-lang.org/tools/install/) · [Rtools45](https://cran.r-project.org/bin/windows/Rtools/rtools45/rtools.html)
+Install Git for Windows, rustup, and x64 Rtools45. Rtools provides the GNU C++ compiler used by Windows R 4.6. Studio preserves input order for equal gene ranks to match the released Windows Seqtometry 1.2.0 package. The desktop plot uses a graphics driver that supports Direct3D 12 or Vulkan. [Rust installation](https://rust-lang.org/tools/install/) · [Rtools45](https://cran.r-project.org/bin/windows/Rtools/rtools45/rtools.html)
 
 Run these commands in PowerShell. The setup script uses `RTOOLS45_HOME` or the standard `C:\rtools45` location. For a custom installation pass `-RtoolsHome 'D:\path\to\rtools45'` when loading the script.
 

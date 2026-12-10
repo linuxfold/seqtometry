@@ -49,7 +49,11 @@ To compare a promoted signature against its original atlas markers, select it in
 
 ## Scoring and verification
 
-The reference is the released [Bioconductor Seqtometry package](https://bioconductor.org/packages/Seqtometry/), version 1.2.0 on branch `RELEASE_3_24`, source commit `34e40dea9d32e368031e7d9961ce49696874dbbe`. Studio uses the weighted rank walk, the host C++ sorting convention for ties, and R's separate dense and sparse gene-moment calculations. The score can be negative before scaling. A constant score range gives `NaN` after min–max scaling. Without scaling, an unmatched gene set scores −1 and a set containing all variable genes scores +1.
+Studio follows Seqtometry 1.2.0, source commit `34e40dea9d32e368031e7d9961ce49696874dbbe`. It computes gene means and standard deviations separately for dense and sparse inputs, then applies the reference weighted rank walk. [Bioconductor Seqtometry](https://bioconductor.org/packages/Seqtometry/)
+
+Tied genes can change a score or move a cell across a gate cutoff. The reference Windows binary for Bioconductor 3.24 preserves input gene order on ties. The macOS R 4.4.1 reference with RcppArmadillo 14.0.2.1 and the Ubuntu 24.04 reference with RcppArmadillo 0.12.8.1.0 use their C++ library’s sorting order. Studio follows the corresponding reference for each platform. To reproduce an analysis involving ties, record the operating system and Studio revision alongside the matrix and gene sets.
+
+The score can be negative before scaling. A constant score range gives `NaN` after min–max scaling. Without scaling, an unmatched gene set scores −1 and a set containing all variable genes scores +1.
 
 Cells are ranked in parallel. Studio reuses ranks across signatures within a population and keeps the previous population available for navigation. Each population's rank cache has a 128 MiB budget. Above the budget Studio computes ranks per cell for a batch of requested signatures. Raw counts and normalization use sparse expression. MAGIC diffuses blocks of genes and produces dense expression. Opening a dataset, preprocessing and scoring axes run off the interface thread.
 

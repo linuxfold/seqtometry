@@ -3,11 +3,16 @@
 #include <cstddef>
 #include <vector>
 
-// Armadillo sort_index uses std::sort on (value,index) packets comparing only the
-// value. Stable sorting tied zeros or breaking ties by gene name changes scores.
+// Armadillo sorts packets by value. The released Windows R binary uses stable
+// sort_index; older Armadillo builds used by the Unix references use std::sort.
 struct RankedGene { double value; std::size_t index; };
 extern "C" void seq_rank(RankedGene* values, std::size_t n) {
-    std::sort(values, values+n, [](const RankedGene& a, const RankedGene& b) {return a.value < b.value;});
+    const auto by_value = [](const RankedGene& a, const RankedGene& b) { return a.value < b.value; };
+#if defined(_WIN32)
+    std::stable_sort(values, values+n, by_value);
+#else
+    std::sort(values, values+n, by_value);
+#endif
 }
 
 #if defined(__linux__) || defined(__MINGW32__)

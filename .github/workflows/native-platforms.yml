@@ -30,8 +30,10 @@ jobs:
         shell: Rscript {0}
         run: |
           options(repos = c(CRAN = "https://cloud.r-project.org"))
-          install.packages(c("Matrix", "RSpectra", "RcppHNSW", "RcppArmadillo", "checkmate", "data.table", "future.apply", "BiocManager"), type = "binary")
-          BiocManager::install(c("MatrixGenerics", "sparseMatrixStats"), type = "binary", ask = FALSE, update = FALSE)
+          install.packages(c("Matrix", "RSpectra", "RcppHNSW", "BiocManager"), type = "binary")
+          BiocManager::install(c("MatrixGenerics", "sparseMatrixStats", "Seqtometry"), type = "binary", ask = FALSE, update = FALSE)
+          stopifnot(packageVersion("Seqtometry") == "1.2.0")
+          print(packageDescription("Seqtometry", fields = c("Version", "Built")))
       - run: cargo +stable test --locked --workspace
         if: runner.os == 'Linux'
       - run: cargo +stable build --locked -p seqtometry-studio
@@ -49,6 +51,7 @@ jobs:
           cargo +stable-x86_64-pc-windows-gnu test --locked --workspace --release --target x86_64-pc-windows-gnu
           cargo +stable-x86_64-pc-windows-gnu build --locked --release --target x86_64-pc-windows-gnu -p seqtometry-studio
       - name: Get released Seqtometry 1.2.0 for reference scoring
+        if: runner.os == 'Linux'
         shell: bash
         run: |
           git clone --single-branch --branch RELEASE_3_24 https://git.bioconductor.org/packages/Seqtometry reference-seqtometry
@@ -59,12 +62,12 @@ jobs:
           # Ubuntu's RcppArmadillo selects C++11; the released score kernel uses std::greater<>.
           printf '%s\n' 'CXX11STD = -std=gnu++17' > "$RUNNER_TEMP/reference.Makevars"
           R_MAKEVARS_USER="$RUNNER_TEMP/reference.Makevars" Rscript --vanilla scripts/check_seqtometry_reference.R target/debug/seqtometry-studio reference-seqtometry
-      - name: Compare Windows scores against released Seqtometry 1.2.0
+      - name: Compare scores against the released Bioconductor Windows x64 binary
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
-          Rscript --vanilla scripts/check_seqtometry_reference.R target/x86_64-pc-windows-gnu/release/seqtometry-studio.exe reference-seqtometry
+          Rscript --vanilla scripts/check_seqtometry_reference.R target/x86_64-pc-windows-gnu/release/seqtometry-studio.exe
       - name: Stage and exercise Windows delivery
         if: runner.os == 'Windows'
         shell: pwsh
