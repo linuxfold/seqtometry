@@ -99,6 +99,33 @@ fn modern_and_initialized_mcp_clients_can_read_and_run_workflows() {
 }
 
 #[test]
+fn cli_runs_bom_marked_workflows_from_windows_editors_and_powershell() {
+    let tmp = tempdir().unwrap();
+    let matrix = tmp.path().join("β cells.tsv");
+    fs::write(&matrix, "cell_id\tA\tB\nc1\t4\t0\nc2\t0\t4\n").unwrap();
+    let request = json!({"api_version":1,"steps":[{"op":"open","path":matrix},{"op":"inspect"}]});
+    let text = request.to_string();
+    let path = tmp.path().join("workflow.json");
+    let mut utf8 = vec![0xef, 0xbb, 0xbf];
+    utf8.extend_from_slice(text.as_bytes());
+    let mut little = vec![0xff, 0xfe];
+    little.extend(text.encode_utf16().flat_map(u16::to_le_bytes));
+    let mut big = vec![0xfe, 0xff];
+    big.extend(text.encode_utf16().flat_map(u16::to_be_bytes));
+    for encoded in [utf8, little, big] {
+        fs::write(&path, encoded).unwrap();
+        let result = Command::new(BIN)
+            .args(["agent", "run"])
+            .arg(&path)
+            .output()
+            .unwrap();
+        let receipt: Value = serde_json::from_slice(&result.stdout).unwrap();
+        assert!(result.status.success(), "{receipt}");
+        assert_eq!(receipt["results"][1]["cells"], 2);
+    }
+}
+
+#[test]
 fn cli_exposes_the_request_schema_and_parse_errors_as_json() {
     let schema = Command::new(BIN)
         .args(["agent", "schema"])

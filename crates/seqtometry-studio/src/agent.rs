@@ -297,6 +297,59 @@ fn check_cancelled(cancelled: &AtomicBool) -> Result<()> {
     Ok(())
 }
 
+#[cfg(windows)]
+fn remove_published_link(staged: &Path, dest: &Path) -> std::io::Result<()> {
+    use std::io;
+    use std::os::windows::{fs::OpenOptionsExt, io::AsRawHandle};
+    use windows_sys::Win32::Storage::FileSystem::{
+        DELETE, FILE_DISPOSITION_INFO, FILE_FLAG_OPEN_REPARSE_POINT, FILE_ID_INFO,
+        FILE_READ_ATTRIBUTES, FILE_SHARE_READ, FILE_SHARE_WRITE, FileDispositionInfo, FileIdInfo,
+        GetFileInformationByHandleEx, SetFileInformationByHandle,
+    };
+
+    fn identity(file: &fs::File) -> io::Result<(u64, [u8; 16])> {
+        let mut info = FILE_ID_INFO::default();
+        // The handle is live and the writable buffer matches FileIdInfo.
+        let ok = unsafe {
+            GetFileInformationByHandleEx(
+                file.as_raw_handle(),
+                FileIdInfo,
+                std::ptr::from_mut(&mut info).cast(),
+                size_of::<FILE_ID_INFO>() as u32,
+            )
+        };
+        if ok == 0 {
+            return Err(io::Error::last_os_error());
+        }
+        Ok((info.VolumeSerialNumber, info.FileId.Identifier))
+    }
+
+    let staged = fs::File::open(staged)?;
+    // Inspect the entry itself and deny renames until deletion on this handle completes.
+    let dest = fs::OpenOptions::new()
+        .access_mode(DELETE | FILE_READ_ATTRIBUTES)
+        .share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE)
+        .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT)
+        .open(dest)?;
+    if identity(&staged)? != identity(&dest)? {
+        return Err(io::Error::other("Output was replaced"));
+    }
+    let disposition = FILE_DISPOSITION_INFO { DeleteFile: true };
+    // This marks the verified link for deletion when its handle closes.
+    let ok = unsafe {
+        SetFileInformationByHandle(
+            dest.as_raw_handle(),
+            FileDispositionInfo,
+            std::ptr::from_ref(&disposition).cast(),
+            size_of::<FILE_DISPOSITION_INFO>() as u32,
+        )
+    };
+    if ok == 0 {
+        return Err(io::Error::last_os_error());
+    }
+    Ok(())
+}
+
 fn publish(files: &[PendingFile], cancelled: &AtomicBool) -> Result<()> {
     for (index, file) in files.iter().enumerate() {
         // Linking on the same filesystem publishes complete data with an atomic no-clobber check.
@@ -316,6 +369,10 @@ fn publish(files: &[PendingFile], cancelled: &AtomicBool) -> Result<()> {
                     if same && fs::remove_file(&prior.dest).is_ok() {
                         continue;
                     }
+                }
+                #[cfg(windows)]
+                if remove_published_link(&prior.staged, &prior.dest).is_ok() {
+                    continue;
                 }
                 retained.push(prior.dest.display().to_string());
             }
@@ -1591,6 +1648,32 @@ mod tests {
         loaded.sets[id].genes.push("EXTRA".into());
         assert!(loaded.add_atlas_reference(target).is_err());
         assert_eq!(loaded.sets.len(), id + 1);
+    }
+
+    #[test]
+    fn publish_collision_rolls_back_only_files_from_this_request() {
+        let tmp = tempfile::tempdir().unwrap();
+        let first = PendingFile::new(&tmp.path().join("first.csv"), "csv").unwrap();
+        let second = PendingFile::new(&tmp.path().join("second.csv"), "csv").unwrap();
+        fs::write(&first.staged, b"first").unwrap();
+        fs::write(&second.staged, b"second").unwrap();
+        fs::write(&second.dest, b"concurrent output").unwrap();
+
+        let files = [first, second];
+        assert!(publish(&files, &AtomicBool::new(false)).is_err());
+        assert!(!files[0].dest.exists());
+        assert_eq!(fs::read(&files[1].dest).unwrap(), b"concurrent output");
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn rollback_keeps_replacements_with_matching_contents() {
+        let tmp = tempfile::tempdir().unwrap();
+        let output = PendingFile::new(&tmp.path().join("scores.csv"), "csv").unwrap();
+        fs::write(&output.staged, b"same contents").unwrap();
+        fs::write(&output.dest, b"same contents").unwrap();
+        assert!(remove_published_link(&output.staged, &output.dest).is_err());
+        assert_eq!(fs::read(&output.dest).unwrap(), b"same contents");
     }
 
     #[test]

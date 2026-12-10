@@ -18,5 +18,10 @@ serde = { workspace = true, features = ["rc"] }
 serde_json = { workspace = true, features = ["float_roundtrip"] }
 tempfile = "3"
 
+[target.'cfg(windows)'.dependencies]
+# Enable the native Direct3D renderer alongside the Vulkan fallback.
+wgpu = { version = "24", default-features = false, features = ["dx12"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }
+
 [build-dependencies]
 cc = "1"

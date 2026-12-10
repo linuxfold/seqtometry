@@ -1,10 +1,10 @@
 use crate::{agent, agent_mcp};
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, ensure};
 use serde_json::{Value, json};
 use std::{
     ffi::OsString,
     fs::File,
-    io::{self, BufReader},
+    io::{self, BufRead, BufReader, Read},
     path::Path,
 };
 
@@ -32,7 +32,36 @@ fn read_request(file: &Path) -> Result<Value> {
     } else {
         let input =
             File::open(file).with_context(|| format!("Opening request {}", file.display()))?;
-        serde_json::from_reader(BufReader::new(input)).context("Invalid JSON request file")
+        read_request_file(input).context("Invalid JSON request file")
+    }
+}
+
+fn read_request_file(file: File) -> Result<Value> {
+    let mut input = BufReader::new(file);
+    let prefix = input.fill_buf()?;
+    // Windows PowerShell redirects native output to a BOM-marked UTF-16 file.
+    if prefix.starts_with(&[0xff, 0xfe]) || prefix.starts_with(&[0xfe, 0xff]) {
+        let little_endian = prefix[0] == 0xff;
+        input.consume(2);
+        let mut bytes = Vec::new();
+        input.read_to_end(&mut bytes)?;
+        let pairs = bytes.chunks_exact(2);
+        ensure!(pairs.remainder().is_empty(), "Incomplete UTF-16 character");
+        let units = pairs.map(|pair| {
+            let pair = [pair[0], pair[1]];
+            if little_endian {
+                u16::from_le_bytes(pair)
+            } else {
+                u16::from_be_bytes(pair)
+            }
+        });
+        let text: String = char::decode_utf16(units).collect::<Result<_, _>>()?;
+        Ok(serde_json::from_str(&text)?)
+    } else {
+        if prefix.starts_with(b"\xef\xbb\xbf") {
+            input.consume(3);
+        }
+        Ok(serde_json::from_reader(input)?)
     }
 }
 
