@@ -26,6 +26,17 @@ binary_csv <- function(path, nsig, ncell) {
     stopifnot(system2(python,shQuote(c(py,path,temp))) == 0L)
     matrix(readBin(temp,"double",n=nsig*ncell,size=8,endian="little"),ncol=nsig,byrow=TRUE)
 }
+check_exact <- function(actual, expected, ids, signatures) {
+    stopifnot(identical(unname(is.na(actual)), unname(is.na(expected))),
+              identical(unname(is.nan(actual)), unname(is.nan(expected))))
+    mismatches <- which(actual != expected, arr.ind = TRUE)
+    if (nrow(mismatches)) {
+        i <- mismatches[1, 1]
+        j <- mismatches[1, 2]
+        stop(sprintf("%s / %s: expected %.17g from R, got %.17g from Studio",
+                     ids[i], signatures[j], expected[i, j], actual[i, j]))
+    }
+}
 run <- function(m, sets, label) {
     mat <- file.path(dir,"matrix.csv")
     sets_path <- file.path(dir,"sets.gmt")
@@ -41,11 +52,10 @@ run <- function(m, sets, label) {
         actual <- read.csv(output, check.names=FALSE, colClasses=c("character",rep("numeric",length(sets))))
         stopifnot(identical(actual$cell_id,expected$id))
         a <- binary_csv(output,length(sets),ncol(m)); b <- as.matrix(expected[,-1L,drop=FALSE])
-        stopifnot(identical(unname(is.nan(a)),unname(is.nan(b))))
         errs <- abs(a[is.finite(b)]-b[is.finite(b)])
         error <- if (length(errs)) max(errs) else 0
         cat(sprintf("%s: %d cells x %d sets (%s), max absolute error %.17g\n",label,ncol(m),length(sets),if(scaled)"scaled" else "raw",error))
-        stopifnot(error == 0)
+        check_exact(a, b, expected$id, names(sets))
     }
 }
 set.seed(834)
@@ -89,11 +99,10 @@ check_sparse <- function(sp, sets, folder, label) {
         stopifnot(identical(ids, ref$id), identical(ids, colnames(matrix)))
         expected <- as.matrix(ref[, -1L, drop = FALSE])
         actual <- binary_csv(output, length(sets), ncol(matrix))
-        stopifnot(identical(unname(is.nan(expected)), unname(is.nan(actual))))
         error <- max(abs(expected - actual), na.rm = TRUE)
         cat(sprintf("%s: %d cells x %d sets (%s), max absolute error %.17g\n",
                     description, ncol(matrix), length(sets), if (scaled) "scaled" else "raw", error))
-        stopifnot(error == 0)
+        check_exact(actual, expected, ids, names(sets))
         actual
     }
     compare(sp, folder, FALSE, label)
