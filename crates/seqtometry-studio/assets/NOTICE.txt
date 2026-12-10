@@ -1,0 +1,44 @@
+The four PBMC gene sets and the MAGIC algorithm in assets/magic.R come
+from Bioconductor Seqtometry 1.2.0.
+Copyright (c) 2026 Seqtometry authors. MIT license.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Cross-tissue marker associations are from the PanglaoDB release of March 27,
+2020. Oscar Franzén, Li-Ming Gan and Johan L. M. Björkegren. PanglaoDB:
+a web server for exploration of mouse and human single-cell RNA sequencing
+data. Database (2019), baz046. doi:10.1093/database/baz046.
+
+Cross-study defaults are derived from published lung, pancreas, immune and mouse organ datasets. The study identifiers accompany each gene set. Source accessions, author labels, preparation scripts and validation criteria are documented in scripts/signature_consensus in the source distribution. The scIB reference collection is DOI 10.6084/m9.figshare.12420968.v8 and the Human Lung Cell Atlas is DOI 10.1038/s41591-023-02327-2.
+
+Human T-cell programs include gene sets from Szabo et al. (2019),
+https://doi.org/10.1038/s41467-019-12464-3, Supplementary Data 5, and
+Cano-Gamez et al. (2020), https://doi.org/10.1038/s41467-020-15543-y,
+Supplementary Data 2, 5 and 6. These works are licensed under CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/. The bank retains the published
+modules and polarization lists and selects positive subsets of the larger
+activation and resting-cell tables. Program names describe the source context.
+
+The eight sorted CD4 marker sets are derived from Schmiedel et al. (2018),
+https://doi.org/10.1016/j.cell.2018.10.022, as distributed by the Human
+Protein Atlas v24, https://v24.proteinatlas.org/humanproteome/single+cell/immune+cell/data.
+These eight sets are distributed under the source's CC BY-SA 4.0 terms,
+https://creativecommons.org/licenses/by-sa/4.0/. Studio selected positive
+contrasts against other sorted CD4 populations. Source checksums and the
+derivation script accompany the source distribution in scripts/t_cell_signatures.

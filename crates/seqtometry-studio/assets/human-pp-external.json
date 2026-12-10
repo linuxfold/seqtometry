@@ -1,0 +1,79 @@
+{
+  "definition": {
+    "name": "Human · Gamma (PP) cells",
+    "source": "Cross-study consensus · Human · Pancreas · baron,muraro,segerstolpe,xin",
+    "genes": [
+      "PPY",
+      "SERTM1",
+      "THSD7A",
+      "SLITRK6",
+      "STMN2",
+      "CHRM3",
+      "ETV1",
+      "AQP3",
+      "SLC6A4",
+      "ENTPD2",
+      "MEIS2",
+      "PCDH10",
+      "CARTPT",
+      "ID2",
+      "CHN2",
+      "PXK",
+      "PEG10",
+      "INPP5F",
+      "ID4",
+      "CARD11",
+      "FGFR1",
+      "PAX6",
+      "PTGFR",
+      "SEMA3E",
+      "SCGB2A1",
+      "FGD4",
+      "ABCC9",
+      "FXYD2",
+      "ABCB1",
+      "PCSK1N"
+    ]
+  },
+  "comparison": {
+    "candidate": "recurrent24plus8",
+    "candidate_model_sha256": "28c522c65966b357082ce0c01f1564ca23a36cc320def05f9b19adcab7a78fab",
+    "cohorts": [
+      {
+        "study": "Wang",
+        "positives": 18,
+        "cells": 457,
+        "shipped_average_precision": 0.8191216647034502,
+        "atlas_average_precision": 0.8954235660376012,
+        "candidate_average_precision": 0.8178313654964842,
+        "note": "Two Wang donors also contributed to development of the shipped default."
+      },
+      {
+        "study": "Tritschler",
+        "positives": 121,
+        "cells": 26474,
+        "shipped_average_precision": 0.7535463069229235,
+        "atlas_average_precision": 0.6284382772531286,
+        "candidate_average_precision": 0.8058748890458364
+      },
+      {
+        "study": "Tosti adult",
+        "positives": 75,
+        "cells": 79367,
+        "shipped_average_precision": 0.10301085926890709,
+        "atlas_average_precision": 0.09458436669763355,
+        "candidate_average_precision": 0.04215460052863163,
+        "note": "Adult single-nucleus atlas including organ donors and surgical samples."
+      },
+      {
+        "study": "van Gurp (enriched)",
+        "positives": 4082,
+        "cells": 15082,
+        "shipped_average_precision": 0.971579686660745,
+        "atlas_average_precision": 0.9268989479750451,
+        "candidate_average_precision": 0.9849301609691573,
+        "note": "The study enriched rare endocrine populations before sequencing."
+      }
+    ]
+  }
+}

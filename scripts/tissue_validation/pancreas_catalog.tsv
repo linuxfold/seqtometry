@@ -1,0 +1,10 @@
+cell_type	signature	relationship
+endothelial cell	Mouse · Endothelial cells	named lineage
+leukocyte		no generic leukocyte signature; individual immune lineages are narrower
+pancreatic A cell	Mouse · Alpha cells	islet alpha-cell synonym
+pancreatic B cell	Mouse · Beta cells	islet beta-cell synonym
+pancreatic D cell	Mouse · Delta cells	islet delta-cell synonym
+pancreatic PP cell	Mouse · Gamma (PP) cells	pancreatic polypeptide-producing islet lineage
+pancreatic acinar cell	Mouse · Acinar cells	pancreatic exocrine acinar lineage
+pancreatic ductal cel	Mouse · Ductal cells	pancreatic ductal lineage; source spelling retained
+pancreatic stellate cell	Mouse · Pancreatic stellate cells	named lineage

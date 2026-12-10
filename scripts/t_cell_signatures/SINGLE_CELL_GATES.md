@@ -1,0 +1,13 @@
+# Independent single-cell test of four CD4 polarization gates
+
+The primary endpoint is recovery of an independently assigned target by each of the four shipped Cano-Gamez naive-origin programs. Before scoring test cells, we froze each lower bound halfway between the highest negative and lowest positive released-R scaled score in the earlier bulk benchmark. The committed table contains the calibration accessions, sample sizes and bounds. Use the inclusive interval from the frozen bound to 1.0. These cutoffs are specific to this transfer experiment.
+
+Each independent expression cohort is a separate Studio root. Rank and min–max scale over all included cells in that cohort exactly as in Studio. For molecule counts, sum duplicate gene symbols, normalize each cell to 10,000 and take log1p. Use the full eligible gene axis without imputation. If a source distributes processed expression, declare its scale. Preserve all prespecified comparator populations, including activated controls where available. Any size cap must use a deterministic barcode hash without reference to scores or cell labels. Do not retune on test labels or balance the test population by downsampling individual gates.
+
+Report per-source and per-donor true positives, false positives, false negatives, true negatives, precision, recall, specificity, F1, average precision and target prevalence. Leave undefined metrics empty. Tabulate gate membership for every known culture or sort, including cells in multiple gates and cells in none. Experimental assignment measures recovery of a culture condition. A protein-sorted phenotype measures recovery of that phenotype. RNA-defined labels are weaker evidence. A natural Treg or a generic Treg phenotype cannot establish recovery of an induced Treg culture.
+
+Validate the shipped defaults with both raw and scaled released-R scores at zero numerical tolerance. Save and reopen the native project, and compare every ordered gate member ID to the same interval applied to the released-R scores. A score that matches R establishes implementation agreement independently of biological recovery.
+
+## Resting helper phenotypes
+
+For an independent cohort that assigns resting helper phenotypes by surface markers, also test the three corresponding Studio sorted-helper signatures. Freeze these secondary cutoffs by the same midpoint rule using the seven CD4 sorts in Monaco (GSE107011). Test them on exactly the same cells as the primary naive-origin programs. The two panels answer different biological questions. No secondary induced-Treg cutoff is defined from ex vivo helper phenotypes.

@@ -1,0 +1,5 @@
+target	signature	calibration_study	profiles	positives	highest_negative	lowest_positive	threshold
+Th1	T cell · CD4 naive-origin · Th1	GSE71566	9	3	0.719392423039053	0.855844059114326	0.7876182410766895
+Th2	T cell · CD4 naive-origin · Th2	GSE71566	9	3	0.18669924951869807	0.9592609235008588	0.5729800865097784
+Th17	T cell · CD4 naive-origin · Th17	GSE172317	8	4	0.025129975040361036	0.843314536880954	0.43422225596065755
+induced Treg	T cell · CD4 naive-origin · induced Treg	GSE94396	6	3	0.0523305846139326	0.8841439625929722	0.4682372736034524

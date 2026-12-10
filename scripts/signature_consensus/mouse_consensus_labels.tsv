@@ -1,0 +1,341 @@
+dataset	source_cell_type	cell_type
+tms-trachea	basal epithelial cell of tracheobronchial tree	Basal cells
+tms-trachea	blood cell	OTHER
+tms-trachea	chondrocyte	Chondrocytes
+tms-trachea	endothelial cell	Endothelial cells
+tms-trachea	epithelial cell	Epithelial cells
+tms-trachea	fibroblast	Fibroblasts
+tms-trachea	granulocyte	OTHER
+tms-trachea	macrophage	Macrophages
+tms-trachea	mesenchymal cell	OTHER
+tms-trachea	mesenchymal progenitor cell	OTHER
+tms-trachea	neuroendocrine cell	Neuroendocrine cells
+tms-trachea	smooth muscle cell of trachea	Airway smooth muscle cells
+tms-pancreas	endothelial cell	Endothelial cells
+tms-pancreas	leukocyte	OTHER
+tms-pancreas	pancreatic A cell	Alpha cells
+tms-pancreas	pancreatic B cell	Beta cells
+tms-pancreas	pancreatic D cell	Delta cells
+tms-pancreas	pancreatic PP cell	Gamma (PP) cells
+tms-pancreas	pancreatic acinar cell	Acinar cells
+tms-pancreas	pancreatic ductal cel	Ductal cells
+tms-pancreas	pancreatic stellate cell	Pancreatic stellate cells
+baron	B_cell	B cells
+baron	T_cell	T cells
+baron	activated_stellate	Pancreatic stellate cells
+baron	alpha	Alpha cells
+baron	beta	Beta cells
+baron	delta	Delta cells
+baron	ductal	Ductal cells
+baron	endothelial	Endothelial cells
+baron	gamma	Gamma (PP) cells
+baron	immune_other	OTHER
+baron	macrophage	Macrophages
+baron	quiescent_stellate	Pancreatic stellate cells
+baron	schwann	Schwann cells
+angelidis	Alveolar_macrophage	Alveolar macrophages
+angelidis	B_cells	B cells
+angelidis	CD209+/Cd11b+_dendritic_cells	Dendritic cells
+angelidis	CD8+_T_cells	T cells
+angelidis	Capillary_endothelial_cells	Endothelial cells
+angelidis	Ccl17+/Cd103-/Cd11b-_dendritic_cells	Dendritic cells
+angelidis	Cd103+/Cd11b-_dendritic_cells	Dendritic cells
+angelidis	Cd4+_T_cells	T cells
+angelidis	Ciliated_cells	Ciliated cells
+angelidis	Club_cells	Clara cells
+angelidis	Eosinophils	Eosinophils
+angelidis	Fn1+_macrophage	Macrophages
+angelidis	Gamma-Delta_T_cells	Gamma delta T cells
+angelidis	Goblet_cells	Airway goblet cells
+angelidis	Interstitial_Fibroblast	Fibroblasts
+angelidis	Interstitial_macrophages	Macrophages
+angelidis	Lipofibroblast	Fibroblasts
+angelidis	Megakaryocytes	Megakaryocytes
+angelidis	Mesothelial_cells	Mesothelial cells
+angelidis	Mki67+_proliferating_cells	OTHER
+angelidis	NA	OTHER
+angelidis	Natural_Killer_cells	NK cells
+angelidis	Neutrophils	Neutrophils
+angelidis	Plasma_cells	Plasma cells
+angelidis	Smooth_muscle_cells	Smooth muscle cells
+angelidis	Type1_pneumocytes	Pulmonary alveolar type I cells
+angelidis	Type_2_pneumocytes	Pulmonary alveolar type II cells
+angelidis	Vcam1+_endothelial_cells	Endothelial cells
+angelidis	classical_monocyte_(Ly6c2+)	Monocytes
+angelidis	low_quality_cells	OTHER
+angelidis	lymphatic_endothelial_cells	Endothelial cells
+angelidis	non-classical_monocyte_(Ly6c2-)	Monocytes
+angelidis	red_blood_cells	OTHER
+angelidis	vascular_endothelial_cells	Endothelial cells
+han	AT1 Cell(Lung)	Pulmonary alveolar type I cells
+han	AT2 Cell(Lung)	Pulmonary alveolar type II cells
+han	Acinar cell(Pancreas)	Acinar cells
+han	Alveolar bipotent progenitor(Lung)	OTHER
+han	Alveolar macrophage_Ear2 high(Lung)	Alveolar macrophages
+han	Alveolar macrophage_Pclaf high(Lung)	Alveolar macrophages
+han	Astrocyte_Atp1b2 high(Brain)	Astrocytes
+han	Astrocyte_Mfe8 high(Brain)	Astrocytes
+han	Astrocyte_Pla2g7 high(Brain)	Astrocytes
+han	Astroglial cell(Bergman glia)(Brain)	Bergmann glia
+han	B Cell(Lung)	B cells
+han	B cell(Kidney)	B cells
+han	B cell(Pancreas)	B cells
+han	B cell_Fcmr high(Liver)	B cells
+han	B cell_Igha high(Peripheral_Blood)	B cells
+han	B cell_Igkc high(Bone-Marrow)	B cells
+han	B cell_Jchain high(Liver)	B cells
+han	B cell_Ly6d high(Peripheral_Blood)	B cells
+han	B cell_Rps27rt high(Peripheral_Blood)	B cells
+han	B cell_Vpreb3 high(Peripheral_Blood)	B cells
+han	Basal epithelial cell(Bladder)	Basal cells
+han	Basophil(Lung)	Basophils
+han	Basophil_Prss34 high(Peripheral_Blood)	Basophils
+han	Ciliated cell(Lung)	Ciliated cells
+han	Clara Cell(Lung)	Clara cells
+han	Conventional dendritic cell_Gngt2 high(Lung)	Dendritic cells
+han	Conventional dendritic cell_H2-M2 high(Lung)	Dendritic cells
+han	Conventional dendritic cell_Mgl2 high(Lung)	Dendritic cells
+han	Conventional dendritic cell_Tubb5 high(Lung)	Dendritic cells
+han	Dendritic cell_Ccr7 high(Kidney)	Dendritic cells
+han	Dendritic cell_Cd74 high(Bladder)	Dendritic cells
+han	Dendritic cell_Cst3 high(Kidney)	Dendritic cells
+han	Dendritic cell_Cst3 high(Liver)	Dendritic cells
+han	Dendritic cell_H2-Eb1 high(Bone-Marrow)	Dendritic cells
+han	Dendritic cell_Lyz2 high(Bladder)	Dendritic cells
+han	Dendritic cell_Naaa high(Lung)	Dendritic cells
+han	Dendritic cell_S100a4 high(Spleen)	Dendritic cells
+han	Dendritic cell_Siglech high(Bone-Marrow)	Dendritic cells
+han	Dendritic cell_Siglech high(Liver)	Dendritic cells
+han	Dendritic cell_Siglech high(Peripheral_Blood)	Dendritic cells
+han	Dendritic cell_Siglech high(Spleen)	Dendritic cells
+han	Dendrtic cell(Pancreas)	Dendritic cells
+han	Distal collecting duct principal cell_Cldn4 high(Kidney)	Principal cells
+han	Distal collecting duct principal cell_Hsd11b2 high(Kidney)	Principal cells
+han	Distal convoluted tubule_Pvalb high(Kidney)	Distal tubule cells
+han	Distal convoluted tubule_S100g high(Kidney)	Distal tubule cells
+han	Dividing T cells(Lung)	T cells
+han	Dividing cell(Pancreas)	OTHER
+han	Dividing cells(Lung)	OTHER
+han	Dividing dendritic cells(Lung)	Dendritic cells
+han	Ductal cell(Pancreas)	Ductal cells
+han	Endocrine cell(Pancreas)	OTHER
+han	Endothelial cell(Kidney)	Endothelial cells
+han	Endothelial cell(Liver)	Endothelial cells
+han	Endothelial cell_Fabp4 high(Pancreas)	Endothelial cells
+han	Endothelial cell_Kdr high(Lung)	Endothelial cells
+han	Endothelial cell_Lrg1 high(Pancreas)	Endothelial cells
+han	Endothelial cell_Ly6c1 high(Bladder)	Endothelial cells
+han	Endothelial cell_Tm4sf1 high(Pancreas)	Endothelial cells
+han	Endothelial cell_Tmem100 high(Lung)	Endothelial cells
+han	Endothelial cells_Vwf high(Lung)	Endothelial cells
+han	Eosinophil granulocyte(Lung)	Eosinophils
+han	Epithelia cell_Spp1 high(Liver)	Epithelial cells
+han	Epithelial cell(Liver)	Epithelial cells
+han	Epithelial cell_Cryab high(Kidney)	Epithelial cells
+han	Epithelial cell_Gm23935 high(Bladder)	Epithelial cells
+han	Epithelial cell_Upk3a high(Bladder)	Epithelial cells
+han	Erythroblast(Bone-Marrow)	Erythroblasts
+han	Erythroblast(Spleen)	Erythroblasts
+han	Erythroblast_Car2 high(Peripheral_Blood)	Erythroblasts
+han	Erythroblast_Hba-a2 high(Peripheral_Blood)	Erythroblasts
+han	Erythroblast_Hbb-bs high(Liver)	Erythroblasts
+han	Erythroblast_Hbb-bt high(Liver)	Erythroblasts
+han	Erythroblast_Hbb-bt high(Pancreas)	Erythroblasts
+han	Erythroblast_Igkc high(Pancreas)	Erythroblasts
+han	Fenestrated endothelial cell_Plvap high(Kidney)	Endothelial cells
+han	Fenestrated endothelial cell_Tm4sf1 high(Kidney)	Endothelial cells
+han	Glial cell(Pancreas)	OTHER
+han	Granulocyte(Liver)	OTHER
+han	Granulocyte(Pancreas)	OTHER
+han	Granulocyte(Spleen)	OTHER
+han	Granulocyte_Il33 high(Brain)	OTHER
+han	Granulocyte_Ngp high(Brain)	OTHER
+han	Hematopoietic stem progenitor cell(Bone-Marrow)	OTHER
+han	Hepatocyte_Fabp1 high(Liver)	Hepatocytes
+han	Hepatocyte_mt-Nd4 high(Liver)	Hepatocytes
+han	Hypothalamic ependymal cell(Brain)	Ependymal cells
+han	Ig−producing B cell(Lung)	B cells
+han	Intercalated cells of collecting duct_Aqp6 high(Kidney)	Intercalated cells
+han	Intercalated cells of collecting duct_Slc26a4 high(Kidney)	Intercalated cells
+han	Interstitial macrophage(Lung)	Macrophages
+han	Kuppfer cell(Liver)	Kupffer cells
+han	Macrophage(Pancreas)	Macrophages
+han	Macrophage(Spleen)	Macrophages
+han	Macrophage_Ace high(Peripheral_Blood)	Macrophages
+han	Macrophage_Ccl4 high (Kidney)	Macrophages
+han	Macrophage_Chil3 high(Liver)	Macrophages
+han	Macrophage_Flt-ps1 high(Peripheral_Blood)	Macrophages
+han	Macrophage_Klf2 high(Brain)	Macrophages
+han	Macrophage_Ly6c2 high(Pancreas)	Macrophages
+han	Macrophage_Lyz2 high(Brain)	Macrophages
+han	Macrophage_Lyz2 high(Kidney)	Macrophages
+han	Macrophage_Ms4a6c high(Bone-Marrow)	Macrophages
+han	Macrophage_Pf4 high(Bladder)	Macrophages
+han	Macrophage_Pf4 high(Peripheral_Blood)	Macrophages
+han	Macrophage_S100a4 high(Bone-Marrow)	Macrophages
+han	Macrophage_S100a4 high(Peripheral_Blood)	Macrophages
+han	Marginal zone B cell(Spleen)	B cells
+han	Mast cell(Bone-Marrow)	Mast cells
+han	Mesenchymal stromal cell(Bladder)	Stromal cells
+han	Microglia(Brain)	Microglia
+han	Monocyte progenitor cell(Lung)	OTHER
+han	Monocyte(Spleen)	Monocytes
+han	Monocyte_Elane high(Peripheral_Blood)	Monocytes
+han	Monocyte_F13a1 high(Peripheral_Blood)	Monocytes
+han	Monocyte_Mif high(Bone-Marrow)	Monocytes
+han	Monocyte_Prtn3 high(Bone-Marrow)	Monocytes
+han	Myelinating oligodendrocyte(Brain)	Oligodendrocytes
+han	NK Cell(Lung)	NK cells
+han	NK cell(Bladder)	NK cells
+han	NK cell(Spleen)	NK cells
+han	NK cell_Gzma high(Peripheral_Blood)	NK cells
+han	Neuron(Brain)	Neurons
+han	Neutrophil granulocyte(Lung)	Neutrophils
+han	Neutrophil progenitor(Bone-Marrow)	OTHER
+han	Neutrophil progenitor_S100a8 high(Kidney)	OTHER
+han	Neutrophil(Spleen)	Neutrophils
+han	Neutrophil_Camp high(Peripheral_Blood)	Neutrophils
+han	Neutrophil_Cebpe high(Bone-Marrow)	Neutrophils
+han	Neutrophil_Fcnb high(Bone-Marrow)	Neutrophils
+han	Neutrophil_Il1b high(Peripheral_Blood)	Neutrophils
+han	Neutrophil_Ltf high(Peripheral_Blood)	Neutrophils
+han	Neutrophil_Mmp8 high(Bone-Marrow)	Neutrophils
+han	Neutrophil_Ngp high(Bone-Marrow)	Neutrophils
+han	Neutrophil_Ngp high(Liver)	Neutrophils
+han	Neutrophil_Retnlg high(Peripheral_Blood)	Neutrophils
+han	Nuocyte(Lung)	Nuocytes
+han	Oligodendrocyte precursor cell(Brain)	Oligodendrocyte progenitor cells
+han	Pan-GABAergic(Brain)	GABAergic neurons
+han	Pericentral (PC) hepatocytes(Liver)	OTHER
+han	Periportal (PP) hepatocyte(Liver)	OTHER
+han	Plasma cell(Spleen)	Plasma cells
+han	Plasmacytoid dendritic cell(Lung)	Plasmacytoid dendritic cells
+han	Pre-pro B cell(Bone-Marrow)	OTHER
+han	Proximal tubule brush border cell(Kidney)	Proximal tubule cells
+han	Proximal tubule cell_Cyp4a14 high(Kidney)	Proximal tubule cells
+han	Proximal tubule cell_Osgin1 high(Kidney)	Proximal tubule cells
+han	S1 proximal tubule cells(Kidney)	Proximal tubule cells
+han	S3 proximal tubule cells(Kidney)	Proximal tubule cells
+han	Schwann cell(Brain)	Schwann cells
+han	Smooth muscle cell(Bladder)	Smooth muscle cells
+han	Smooth muscle cell_Acta2 high(Pancreas)	Smooth muscle cells
+han	Smooth muscle cell_Rgs5 high(Pancreas)	Smooth muscle cells
+han	Stromal cell(Liver)	Stromal cells
+han	Stromal cell_Acta2 high(Lung)	Stromal cells
+han	Stromal cell_Ankrd1 high(Kidney)	Stromal cells
+han	Stromal cell_Car3 high(Bladder)	Stromal cells
+han	Stromal cell_Cxcl10 high(Kidney)	Stromal cells
+han	Stromal cell_Dcn high(Kidney)	Stromal cells
+han	Stromal cell_Dcn high(Lung)	Stromal cells
+han	Stromal cell_Dpt high(Bladder)	Stromal cells
+han	Stromal cell_Fn1 high(Pancreas)	Stromal cells
+han	Stromal cell_Inmt high(Lung)	Stromal cells
+han	Stromal cell_Mfap4 high(Pancreas)	Stromal cells
+han	Stromal cell_Mgp high(Kidney)	Stromal cells
+han	Stromal cell_Ptgds high(Kidney)	Stromal cells
+han	Stromal cell_Smoc2 high(Pancreas)	Stromal cells
+han	T Cell_Cd8b1 high(Lung)	T cells
+han	T cell(Kidney)	T cells
+han	T cell(Pancreas)	T cells
+han	T cell(Spleen)	T cells
+han	T cell_Gm14303 high(Peripheral_Blood)	T cells
+han	T cell_Gzma high(Liver)	T cells
+han	T cell_Ms4a4b high(Bone-Marrow)	T cells
+han	T cell_Trbc2 high(Liver)	T cells
+han	T cell_Trbc2 high(Peripheral_Blood)	T cells
+han	Thick ascending limb of the loop of Henle(Kidney)	Loop of Henle cells
+han	Umbrella cell(Bladder)	Urothelial cells
+han	Ureteric epithelium(Kidney)	OTHER
+han	Urothelium(Bladder)	Urothelial cells
+han	Vascular endothelial cell(Bladder)	Endothelial cells
+han	Vascular smooth muscle progenitor cell(Bladder)	OTHER
+han	β-cell(Pancreas)	Beta cells
+zeisel	astrocytes_ependymal|(none)	OTHER
+zeisel	astrocytes_ependymal|Astro1	Astrocytes
+zeisel	astrocytes_ependymal|Astro2	Astrocytes
+zeisel	astrocytes_ependymal|Choroid	Choroid plexus cells
+zeisel	astrocytes_ependymal|Epend	Ependymal cells
+zeisel	endothelial-mural|(none)	OTHER
+zeisel	endothelial-mural|Peric	Pericytes
+zeisel	endothelial-mural|Vend1	Endothelial cells
+zeisel	endothelial-mural|Vend2	Endothelial cells
+zeisel	endothelial-mural|Vsmc	Vascular smooth muscle cells
+zeisel	interneurons|Int1	Interneurons
+zeisel	interneurons|Int10	Interneurons
+zeisel	interneurons|Int11	Interneurons
+zeisel	interneurons|Int12	Interneurons
+zeisel	interneurons|Int13	Interneurons
+zeisel	interneurons|Int14	Interneurons
+zeisel	interneurons|Int15	Interneurons
+zeisel	interneurons|Int16	Interneurons
+zeisel	interneurons|Int2	Interneurons
+zeisel	interneurons|Int3	Interneurons
+zeisel	interneurons|Int4	Interneurons
+zeisel	interneurons|Int5	Interneurons
+zeisel	interneurons|Int6	Interneurons
+zeisel	interneurons|Int7	Interneurons
+zeisel	interneurons|Int8	Interneurons
+zeisel	interneurons|Int9	Interneurons
+zeisel	microglia|Mgl1	Microglia
+zeisel	microglia|Mgl2	Microglia
+zeisel	microglia|Pvm1	Macrophages
+zeisel	microglia|Pvm2	Macrophages
+zeisel	oligodendrocytes|Oligo1	Oligodendrocytes
+zeisel	oligodendrocytes|Oligo2	Oligodendrocytes
+zeisel	oligodendrocytes|Oligo3	Oligodendrocytes
+zeisel	oligodendrocytes|Oligo4	Oligodendrocytes
+zeisel	oligodendrocytes|Oligo5	Oligodendrocytes
+zeisel	oligodendrocytes|Oligo6	Oligodendrocytes
+zeisel	pyramidal CA1|CA1Pyr1	Pyramidal cells
+zeisel	pyramidal CA1|CA1Pyr2	Pyramidal cells
+zeisel	pyramidal CA1|CA1PyrInt	Pyramidal cells
+zeisel	pyramidal CA1|CA2Pyr2	Pyramidal cells
+zeisel	pyramidal CA1|SubPyr	Pyramidal cells
+zeisel	pyramidal SS|(none)	Pyramidal cells
+zeisel	pyramidal SS|ClauPyr	Pyramidal cells
+zeisel	pyramidal SS|S1PyrDL	Pyramidal cells
+zeisel	pyramidal SS|S1PyrL23	Pyramidal cells
+zeisel	pyramidal SS|S1PyrL4	Pyramidal cells
+zeisel	pyramidal SS|S1PyrL5	Pyramidal cells
+zeisel	pyramidal SS|S1PyrL5a	Pyramidal cells
+zeisel	pyramidal SS|S1PyrL6	Pyramidal cells
+zeisel	pyramidal SS|S1PyrL6b	Pyramidal cells
+wu	CD-PC	Principal cells
+wu	CNT	Connecting tubule cells
+wu	DCT	Distal tubule cells
+wu	EC	Endothelial cells
+wu	IC-A	Type A intercalated cells
+wu	IC-B	Type B intercalated cells
+wu	LH(AL)	Loop of Henle cells
+wu	LH(DL)	Loop of Henle cells
+wu	MC	Mesangial cells
+wu	MØ	Macrophages
+wu	PT(S1-S2)	Proximal tubule cells
+wu	PT(S3)	Proximal tubule cells
+wu	Pod	Podocytes
+kirita	CNT	Connecting tubule cells
+kirita	CTAL1	Loop of Henle cells
+kirita	CTAL2	Loop of Henle cells
+kirita	DCT	Distal tubule cells
+kirita	DCT-CNT	OTHER
+kirita	DTL-ATL	Loop of Henle cells
+kirita	EC1	Endothelial cells
+kirita	EC2	Endothelial cells
+kirita	Fib	Fibroblasts
+kirita	ICA	Type A intercalated cells
+kirita	ICB	Type B intercalated cells
+kirita	MD	Macula densa cells
+kirita	MTAL	Loop of Henle cells
+kirita	Mø	Macrophages
+kirita	NewPT1	OTHER
+kirita	NewPT2	OTHER
+kirita	PC1	Principal cells
+kirita	PC2	Principal cells
+kirita	PEC	Parietal epithelial cells
+kirita	PTS1	Proximal tubule cells
+kirita	PTS2	Proximal tubule cells
+kirita	PTS3	Proximal tubule cells
+kirita	Per	Pericytes
+kirita	Pod	Podocytes
+kirita	Tcell	T cells
+kirita	Uro	Urothelial cells

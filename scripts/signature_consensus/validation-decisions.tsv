@@ -1,0 +1,362 @@
+species	cell_type	studies	comparator	observed_studies	evaluated	evaluated_tissues	markers	median_ap	median_baseline_ap	median_paired_gain	worst_paired_gain	reason	promoted
+Human	Acinar cells	baron,grun,lawlor,muraro,segerstolpe	panglaodb	5	5	pancreas	30	0.9717742164569773	0.9755879567708268	-0.010921856517371542	-0.014197588730373467	median AP gain below 0.02 / under 60% of studies match or improve	False
+Human	Adipocyte progenitor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Adipocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Adrenergic neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Airway epithelial cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Airway goblet cells	travaglini	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Human	Airway smooth muscle cells	travaglini	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Human	Alpha cells	baron,grun,lawlor,muraro,segerstolpe,xin	panglaodb	6	6	pancreas	30	0.9843607295698216	0.9777147206681527	0.003980999906553151	0.002210935364420852	median AP gain below 0.02	False
+Human	Alveolar macrophages		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Anterior pituitary gland cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Astrocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	B cells	10x,freytag,oetjen,sun,travaglini,vieira-braga	panglaodb	6	5	immune,lung	30	0.9954371029675226	0.9212479571758307	0.013950646887167406	-0.15732805303817876	median AP gain below 0.02 / study AP loss exceeds 0.10 / study AP gain over prevalence below 0.10	False
+Human	B cells memory		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	B cells naive		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Basal cells	travaglini,vieira-braga	panglaodb	2	2	lung	30	0.8649794647437846	0.6425243274206399	0.2224551373231447	0.12767331999818943		True
+Human	Basophils		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Bergmann glia		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Beta cells	baron,grun,lawlor,muraro,segerstolpe,xin	panglaodb	6	6	pancreas	30	0.9837951786935084	0.9569509507033431	0.01802883628826324	0.00522624595308574	median AP gain below 0.02	False
+Human	Cajal-Retzius cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Cardiac stem and precursor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Cardiomyocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Cholangiocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Cholinergic neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Chondrocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Choroid plexus cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Chromaffin cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Ciliated cells	morse,reyfman,travaglini,vieira-braga	panglaodb	4	3	lung	30	0.973611182052958	0.8543115853156529	0.05773894147439973	0.03679638771406657		True
+Human	Clara cells	morse,travaglini	panglaodb	2	2	lung	30	0.2997356454875273	0.24617925636088311	0.05355638912664416	-0.03458888328265153	median AP below 0.65 / under 60% of studies match or improve	False
+Human	Crypt cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Decidual cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Delta cells	baron,grun,lawlor,muraro,segerstolpe,xin	panglaodb	6	6	pancreas	30	0.9476257663448919	0.7680783732667086	0.17881011904183752	0.029928946795953815		True
+Human	Dendritic cells	10x,morse,oetjen,reyfman,sun,travaglini,vieira-braga,villani	panglaodb	8	7	immune,lung	30	0.743997429196434	0.13337311447127953	0.3407502452309853	0.12201746035569867		True
+Human	Distal tubule cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Dopaminergic neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Ductal cells	baron,grun,lawlor,muraro,segerstolpe	panglaodb	5	5	pancreas	30	0.9657653700250113	0.9399293587914058	0.0285058431776124	0.009655159974392702		True
+Human	Embryonic stem cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Endothelial cells	baron,morse,muraro,reyfman,segerstolpe,travaglini,vieira-braga	panglaodb	9	5	lung,pancreas	30	0.9792674383774576	0.9603790492340305	0.018888389143427053	0.0002743296012955865	median AP gain below 0.02	False
+Human	Endothelial cells (aorta)		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Endothelial cells (blood brain barrier)		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Enteric glia cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Enteric neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Enterochromaffin cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Enterocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Enteroendocrine cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Eosinophils		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Ependymal cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Epiblast cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Epithelial cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Epsilon cells		panglaodb	5	0		0					fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Erythroblasts		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Erythroid-like and erythroid precursor cells	oetjen	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Human	Fibroblasts	travaglini,vieira-braga	panglaodb	2	2	lung	30	0.879808804549217	0.8147249170082111	0.06508388754100575	0.055768370719950666		True
+Human	Follicular cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Foveolar cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	GABAergic neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Gamma (PP) cells	baron,muraro,segerstolpe,xin	panglaodb	6	4	pancreas	30	0.9866746405218831	0.9552825781031921	0.031392062418691136	0.004551444114558545		True
+Human	Gamma delta T cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Gastric chief cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Germ cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Glomus cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Glutaminergic neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Glycinergic neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Goblet cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Granulosa cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Hemangioblasts		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Hematopoietic stem cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Hepatic stellate cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Hepatoblasts		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Hepatocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	His bundle cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Immature neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Intercalated cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Interneurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Ionocytes	travaglini,vieira-braga	panglaodb	2	0		30					fewer than two evaluable held-out studies	False
+Human	Juxtaglomerular cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Keratinocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Kidney progenitor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Kupffer cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Langerhans cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Leydig cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Loop of Henle cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Luminal epithelial cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Luteal cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Macrophages	baron,morse,reyfman,travaglini,vieira-braga	panglaodb	9	4	lung	30	0.9741188767701668	0.8987532136342828	0.07536566313588405	0.03340151742176123		True
+Human	Mammary epithelial cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Mast cells	baron,morse,reyfman,vieira-braga	panglaodb	8	2	lung	30	0.8545072747641297	0.2852500160223977	0.5692572587417319	0.3425844007561124		True
+Human	Megakaryocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Melanocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Meningeal cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Merkel cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Mesangial cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Mesothelial cells	travaglini	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Human	Microfold cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Microglia		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Monocytes	10x,freytag,morse,oetjen,reyfman,sun,travaglini,villani	panglaodb	8	8	immune,lung	30	0.9121458118328275	0.8052338782761312	0.1069119335566962	0.0007568266567801185		True
+Human	Motor neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Myeloid-derived suppressor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Myoblasts		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Myocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Myoepithelial cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Myofibroblasts	travaglini	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Human	Müller cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	NK cells	10x,freytag,oetjen,sun,travaglini	panglaodb	5	4	immune,lung	30	0.9056446431607629	0.7393681736875677	0.16939978681035128	0.14671876501331282		True
+Human	Natural killer T cells	10x,freytag,oetjen,sun,travaglini	panglaodb	5	4	immune	30	0.6718248317230883	0.21595526576401317	0.4631160863405505	0.3913672983791752		True
+Human	Neural stem/precursor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Neuroblasts		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Neuroendocrine cells		panglaodb	1	0		0					observed in one study only / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Neutrophils	vieira-braga	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Human	Noradrenergic neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Nuocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Olfactory epithelial cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Oligodendrocyte progenitor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Oligodendrocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Osteoblasts		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Osteoclast precursor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Osteoclasts		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Osteocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Oxyphil cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Pancreatic progenitor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Pancreatic stellate cells	baron,grun,muraro,segerstolpe	panglaodb	5	4	pancreas	30	0.9696738345286007	0.9631535902394341	0.02039635330415529	-0.002283549783549943		True
+Human	Paneth cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Parathyroid chief cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Parietal cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Peri-islet Schwann cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Pericytes	travaglini	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Human	Peritubular myoid cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Photoreceptor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Pinealocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Plasma cells	oetjen,travaglini	panglaodb	3	1	immune	30	0.9367615543501185	0.8054563402352347	0.13130521411488383	0.13130521411488383	fewer than two evaluable held-out studies	False
+Human	Plasmacytoid dendritic cells	10x,oetjen,sun,travaglini,villani	panglaodb	6	2	immune	30	0.9980565587317133	0.9785739444450807	0.019482614286632505	0.011116143763638231	median AP gain below 0.02	False
+Human	Platelets		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Pluripotent stem cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Podocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Principal cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Proximal tubule cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Pulmonary alveolar type I cells	morse,reyfman,travaglini,vieira-braga	panglaodb	4	4	lung	30	0.58831383136698	0.42994730901429223	0.15089880699083802	0.061317639804147395	median AP below 0.65	False
+Human	Pulmonary alveolar type II cells	morse,reyfman,travaglini,vieira-braga	panglaodb	4	4	lung	30	0.9546173332738043	0.9018442016014911	0.01798304397470063	0.005208598512824847	median AP gain below 0.02	False
+Human	Pulmonary vascular smooth muscle cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Purkinje fiber cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Purkinje neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Pyramidal cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Radial glia cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Red pulp macrophages		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Reticulocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Retinal ganglion cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Retinal progenitor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Salivary mucous cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Satellite cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Satellite glial cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Schwann cells		panglaodb	5	0		0					fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Sebocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Serotonergic neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Sertoli cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Smooth muscle cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Spermatocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Spermatozoa		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Stromal cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	T cells	10x,freytag,morse,oetjen,sun,travaglini	panglaodb	7	6	immune,lung	30	0.9101912803625434	0.5711182295054387	0.31657863201605485	-0.0323440260602913		True
+Human	T cells naive		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	T cytotoxic cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	T follicular helper cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	T helper cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	T memory cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	T regulatory cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Tanycytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Taste receptor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Thymocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Transient cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Trichocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Trigeminal neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Trophoblast cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Trophoblast progenitor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Trophoblast stem cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Tuft cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Undefined placental cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Urothelial cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Human	Vascular smooth muscle cells	travaglini	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Acinar cells	Han 2018,Tabula Muris Senis 2020	panglaodb	2	2	Pancreas,pancreas	30	0.995701970982118	0.9894636682896873	0.006238302692430586	0.004799096693772764	median AP gain below 0.02	False
+Mouse	Adipocyte progenitor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Adipocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Adrenergic neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Airway epithelial cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Airway goblet cells	Angelidis 2019	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Airway smooth muscle cells	Tabula Muris Senis 2020	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Alpha cells	Tabula Muris Senis 2020,baron	panglaodb	2	2	pancreas	30	0.8370506084615914	0.45303750836783474	0.3840131000937566	0.25800720378818254		True
+Mouse	Alveolar macrophages	Angelidis 2019,Han 2018	panglaodb	2	2	Lung,lung	30	0.9450195471794034	0.7657522975682689	0.17926724961113444	0.15211275476580643		True
+Mouse	Anterior pituitary gland cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Astrocytes	Han 2018,Zeisel 2015	panglaodb	2	2	Brain,cortex and hippocampus	30	0.7194753473092925	0.7755113556871758	-0.05603600837788314	-0.1140668152625739	median AP gain below 0.02 / study AP loss exceeds 0.10 / under 60% of studies match or improve	False
+Mouse	B cells	Angelidis 2019,Han 2018	panglaodb	3	2	Bone-Marrow,Liver,Lung,Peripheral_Blood,Spleen,lung	30	0.7903384377672584	0.7608167282945639	0.029521709472694557	-0.0513615293846994	under 60% of studies match or improve	False
+Mouse	B cells memory		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	B cells naive		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Basal cells	Han 2018,Tabula Muris Senis 2020	panglaodb	2	2	Bladder,trachea	30	0.6514122422173649	0.5161744071923683	0.13523783502499662	0.1068711568434208		True
+Mouse	Basophils	Han 2018	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Bergmann glia	Han 2018	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Beta cells	Han 2018,Tabula Muris Senis 2020,baron	panglaodb	3	3	Pancreas,pancreas	30	0.989441317364378	0.9659906649529888	0.023808060882299253	0.023450652411389217		True
+Mouse	Cajal-Retzius cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Cardiac stem and precursor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Cardiomyocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Cholangiocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Cholinergic neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Chondrocytes	Tabula Muris Senis 2020	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Choroid plexus cells		panglaodb	1	0		0					observed in one study only / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Chromaffin cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Ciliated cells	Angelidis 2019,Han 2018	panglaodb	2	2	Lung,lung	30	0.9011421620278706	0.8485621203261088	0.052580041701761726	0.01306892609191812		True
+Mouse	Clara cells	Angelidis 2019,Han 2018	panglaodb	2	2	Lung,lung	30	0.5516781508290478	0.3455850545782508	0.20609309625079708	0.168389853352498	median AP below 0.65	False
+Mouse	Connecting tubule cells	Kirita 2020,Wu 2019	prevalence	2	2	kidney	30	0.6072355813678848	0.03662109375	0.5706144876178848	0.5378159986573532	median AP below 0.65	False
+Mouse	Crypt cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Decidual cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Delta cells	Tabula Muris Senis 2020,baron	panglaodb	2	2	pancreas	30	0.9308584765681021	0.6769125078486096	0.25394596871949243	0.18726873655147613		True
+Mouse	Dendritic cells	Angelidis 2019,Han 2018	panglaodb	2	2	Bladder,Kidney,Liver,Lung,Peripheral_Blood,Spleen,lung	30	0.622712699326267	0.44386480009452545	0.17884789923174157	0.11749383754612819	median AP below 0.65	False
+Mouse	Distal tubule cells	Han 2018,Kirita 2020,Wu 2019	panglaodb	3	3	Kidney,kidney	30	0.7576806668765017	0.6390990221606123	0.06445768241361827	-0.08083302485396104		True
+Mouse	Dopaminergic neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Ductal cells	Han 2018,Tabula Muris Senis 2020,baron	panglaodb	3	3	Pancreas,pancreas	30	0.9608473511780264	0.8127748887467283	0.14598513222478016	0.02727378890153076		True
+Mouse	Embryonic stem cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Endothelial cells	Angelidis 2019,Han 2018,Kirita 2020,Tabula Muris Senis 2020,Wu 2019,Zeisel 2015,baron	panglaodb	7	7	Bladder,Kidney,Liver,Lung,Pancreas,cortex and hippocampus,kidney,lung,pancreas,trachea	30	0.881507644362405	0.8741527309143773	0.05360930699996902	-0.056747244379965256		True
+Mouse	Endothelial cells (aorta)		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Endothelial cells (blood brain barrier)		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Enteric glia cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Enteric neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Enterochromaffin cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Enterocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Enteroendocrine cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Eosinophils	Angelidis 2019,Han 2018	panglaodb	2	2	Lung,lung	30	0.7286155278622668	0.12162652373042801	0.6069890041318386	0.579272951045591		True
+Mouse	Ependymal cells	Zeisel 2015	panglaodb	2	0		30					fewer than two evaluable held-out studies	False
+Mouse	Epiblast cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Epithelial cells	Han 2018,Tabula Muris Senis 2020	panglaodb	2	2	Bladder,Kidney,Liver,trachea	30	0.17035143126533167	0.10887837913148343	0.061473052133848245	-0.0026728069300844676	median AP below 0.65 / under 60% of studies match or improve / study AP gain over prevalence below 0.10	False
+Mouse	Epsilon cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Erythroblasts	Han 2018	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Erythroid-like and erythroid precursor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Fibroblasts	Angelidis 2019,Kirita 2020,Tabula Muris Senis 2020	panglaodb	3	3	kidney,lung,trachea	30	0.20021706805620038	0.2787147907195672	-0.0784977226633668	-0.14107156416236227	median AP below 0.65 / median AP gain below 0.02 / study AP loss exceeds 0.10 / under 60% of studies match or improve / study AP gain over prevalence below 0.10	False
+Mouse	Follicular cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Foveolar cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	GABAergic neurons	Han 2018	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Gamma (PP) cells	Tabula Muris Senis 2020,baron	panglaodb	2	2	pancreas	30	0.4436540810467672	0.11702386223028947	0.3266302188164777	0.2770104467709892	median AP below 0.65	False
+Mouse	Gamma delta T cells		panglaodb	1	0		0					observed in one study only / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Gastric chief cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Germ cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Glomus cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Glutaminergic neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Glycinergic neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Goblet cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Granulosa cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Hemangioblasts		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Hematopoietic stem cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Hepatic stellate cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Hepatoblasts		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Hepatocytes	Han 2018	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	His bundle cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Immature neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Intercalated cells	Han 2018	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Interneurons	Zeisel 2015	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Ionocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Juxtaglomerular cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Keratinocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Kidney progenitor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Kupffer cells	Han 2018	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Langerhans cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Leydig cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Loop of Henle cells	Han 2018,Kirita 2020,Wu 2019	panglaodb	3	3	Kidney,kidney	30	0.808584162242788	0.3376880331402164	0.39320456228149436	0.2574413530244468		True
+Mouse	Luminal epithelial cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Luteal cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Macrophages	Angelidis 2019,Han 2018,Kirita 2020,Tabula Muris Senis 2020,Wu 2019,Zeisel 2015,baron	panglaodb	7	6	Bladder,Bone-Marrow,Brain,Kidney,Liver,Lung,Pancreas,Peripheral_Blood,Spleen,cortex and hippocampus,kidney,lung,pancreas,trachea	29	0.535682315123565	0.44100386699722033	-0.01429615922685512	-0.11846924486191746	median AP below 0.65 / median AP gain below 0.02 / study AP loss exceeds 0.10 / under 60% of studies match or improve	False
+Mouse	Macula densa cells	Kirita 2020	prevalence	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Mammary epithelial cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Mast cells		panglaodb	1	0		0					observed in one study only / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Megakaryocytes	Angelidis 2019	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Melanocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Meningeal cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Merkel cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Mesangial cells	Wu 2019	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Mesothelial cells	Angelidis 2019	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Microfold cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Microglia	Han 2018,Zeisel 2015	panglaodb	2	2	Brain,cortex and hippocampus	30	0.5681137246503745	0.5770593532505716	-0.00894562860019707	-0.07703026191465923	median AP below 0.65 / median AP gain below 0.02 / under 60% of studies match or improve	False
+Mouse	Monocytes	Angelidis 2019,Han 2018	panglaodb	2	2	Bone-Marrow,Peripheral_Blood,Spleen,lung	30	0.2901846843902346	0.26694149472225526	0.02324318966797935	-0.0658843267656184	median AP below 0.65 / under 60% of studies match or improve	False
+Mouse	Motor neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Myeloid-derived suppressor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Myoblasts		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Myocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Myoepithelial cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Myofibroblasts		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Müller cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	NK cells	Angelidis 2019,Han 2018	panglaodb	2	2	Bladder,Lung,Peripheral_Blood,Spleen,lung	30	0.5492914624586055	0.5115930561556924	0.0376984063029131	-0.015999766307393415	median AP below 0.65 / under 60% of studies match or improve	False
+Mouse	Natural killer T cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Neural stem/precursor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Neuroblasts		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Neuroendocrine cells	Tabula Muris Senis 2020	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Neurons	Han 2018	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Neutrophils	Angelidis 2019,Han 2018	panglaodb	2	1	Bone-Marrow,Lung,Peripheral_Blood	30	0.8283546271991588	0.662631144677325	0.16572348252183378	0.16572348252183378	fewer than two evaluable held-out studies	False
+Mouse	Noradrenergic neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Nuocytes	Han 2018	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Olfactory epithelial cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Oligodendrocyte progenitor cells	Han 2018	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Oligodendrocytes	Han 2018,Zeisel 2015	panglaodb	2	2	Brain,cortex and hippocampus	30	0.9812226572249814	0.986852699489773	-0.005630042264791635	-0.011373334002083513	median AP gain below 0.02 / under 60% of studies match or improve	False
+Mouse	Osteoblasts		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Osteoclast precursor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Osteoclasts		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Osteocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Oxyphil cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Pancreatic progenitor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Pancreatic stellate cells	baron	panglaodb	2	0		30					fewer than two evaluable held-out studies	False
+Mouse	Paneth cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Parathyroid chief cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Parietal cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Parietal epithelial cells	Kirita 2020	prevalence	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Peri-islet Schwann cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Pericytes	Kirita 2020,Zeisel 2015	panglaodb	2	0		8					fewer than two evaluable held-out studies	False
+Mouse	Peritubular myoid cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Photoreceptor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Pinealocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Plasma cells	Angelidis 2019,Han 2018	panglaodb	2	2	Spleen,lung	30	0.8033346625719149	0.18190041447851016	0.6214342480934046	0.4692726714367531		True
+Mouse	Plasmacytoid dendritic cells	Han 2018	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Platelets		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Pluripotent stem cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Podocytes	Kirita 2020,Wu 2019	panglaodb	2	1	kidney	30	0.9992887624466572	0.9498583492711167	0.04943041317554053	0.04943041317554053	fewer than two evaluable held-out studies	False
+Mouse	Principal cells	Han 2018,Kirita 2020,Wu 2019	panglaodb	3	3	Kidney,kidney	30	0.5365388253074825	0.3899449271656668	0.14659389814181573	-0.2131276017694489	median AP below 0.65 / study AP loss exceeds 0.10	False
+Mouse	Proximal tubule cells	Han 2018,Kirita 2020,Wu 2019	panglaodb	3	3	Kidney,kidney	30	0.930367866395847	0.9442630831168861	-0.0041853980622164055	-0.013895216721039105	median AP gain below 0.02 / under 60% of studies match or improve	False
+Mouse	Pulmonary alveolar type I cells	Angelidis 2019,Han 2018	panglaodb	2	1	Lung	30	0.939090167314287	0.9118354015771403	0.02725476573714669	0.02725476573714669	fewer than two evaluable held-out studies	False
+Mouse	Pulmonary alveolar type II cells	Angelidis 2019,Han 2018	panglaodb	2	2	Lung,lung	30	0.9368830770765049	0.9251106073230062	0.011772469753498604	0.003868398778749227	median AP gain below 0.02	False
+Mouse	Pulmonary vascular smooth muscle cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Purkinje fiber cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Purkinje neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Pyramidal cells	Zeisel 2015	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	Radial glia cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Red pulp macrophages		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Reticulocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Retinal ganglion cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Retinal progenitor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Salivary mucous cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Satellite cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Satellite glial cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Schwann cells		panglaodb	2	0		0					fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Sebocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Serotonergic neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Sertoli cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Smooth muscle cells	Angelidis 2019,Han 2018	panglaodb	2	1	Bladder,Pancreas	30	0.726350927284297	0.5676074993687004	0.1587434279155966	0.1587434279155966	fewer than two evaluable held-out studies	False
+Mouse	Spermatocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Spermatozoa		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Stromal cells	Han 2018	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False
+Mouse	T cells	Angelidis 2019,Han 2018,Kirita 2020	panglaodb	4	2	Bone-Marrow,Kidney,Liver,Lung,Pancreas,Peripheral_Blood,Spleen,lung	30	0.48575455863315453	0.6730260236569232	-0.18727146502376865	-0.2017622289346203	median AP below 0.65 / median AP gain below 0.02 / study AP loss exceeds 0.10 / under 60% of studies match or improve	False
+Mouse	T cells naive		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	T cytotoxic cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	T follicular helper cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	T helper cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	T memory cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	T regulatory cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Tanycytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Taste receptor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Thymocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Transient cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Trichocytes		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Trigeminal neurons		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Trophoblast cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Trophoblast progenitor cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Trophoblast stem cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Tuft cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Type A intercalated cells	Kirita 2020,Wu 2019	prevalence	2	2	kidney	30	0.7378224820564485	0.02099609375	0.7168263883064485	0.6193787122419316		True
+Mouse	Type B intercalated cells	Kirita 2020,Wu 2019	prevalence	2	2	kidney	30	0.9089216006561298	0.01953125	0.8893903506561298	0.8504205494809332		True
+Mouse	Undefined placental cells		panglaodb	0	0		0					no matching annotated cells in this collection / fewer than five recurrent markers / fewer than two evaluable held-out studies	False
+Mouse	Urothelial cells	Han 2018,Kirita 2020	panglaodb	2	1	Bladder	18	0.6856643124257261	0.6503709355691233	0.03529337685660283	0.03529337685660283	fewer than two evaluable held-out studies	False
+Mouse	Vascular smooth muscle cells	Zeisel 2015	panglaodb	1	0		30					observed in one study only / fewer than two evaluable held-out studies	False

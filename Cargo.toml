@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["crates/seqtometry-studio", "crates/seqtometry-graphics"]
+default-members = ["crates/seqtometry-studio"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+anyhow = "1"
+glam = "0.29"
+rayon = "1.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

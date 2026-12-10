@@ -1,0 +1,2 @@
+species	cell_type	studies	genes	evaluated_studies	median_ap	median_baseline_ap	worst_paired_gain	comparator
+Human	Gamma (PP) cells	baron,muraro,segerstolpe,xin	PPY,SERTM1,THSD7A,SLITRK6,STMN2,CHRM3,ETV1,AQP3,SLC6A4,ENTPD2,MEIS2,PCDH10,CARTPT,ID2,CHN2,PXK,PEG10,INPP5F,ID4,CARD11,FGFR1,PAX6,PTGFR,SEMA3E,SCGB2A1,FGD4,ABCC9,FXYD2,ABCB1,PCSK1N	4	0.9866746405218831	0.9552825781031921	0.004551444114558545	panglaodb

@@ -1,0 +1,11 @@
+[package]
+name = "seqtometry-graphics"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Raster plots and population gate geometry for signature scores"
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+tempfile = "3"

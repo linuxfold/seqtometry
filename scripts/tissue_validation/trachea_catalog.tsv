@@ -1,0 +1,13 @@
+cell_type	signature	relationship
+basal epithelial cell of tracheobronchial tree	Mouse · Basal cells	basal lineage across epithelia
+blood cell		no generic blood-cell signature
+chondrocyte	Mouse · Chondrocytes	named lineage
+endothelial cell	Mouse · Endothelial cells	named lineage
+epithelial cell	Mouse · Epithelial cells	named class; more specific epithelial labels still count as other cells
+fibroblast	Mouse · Fibroblasts	named lineage
+granulocyte		no pan-granulocyte signature; neutrophils and eosinophils are subtypes
+macrophage	Mouse · Macrophages	named lineage
+mesenchymal cell		no equivalent; stromal and mesenchymal labels overlap
+mesenchymal progenitor cell		no equivalent progenitor signature
+neuroendocrine cell	Mouse · Neuroendocrine cells	named lineage; catalog marker source is brain
+smooth muscle cell of trachea	Mouse · Airway smooth muscle cells	airway smooth muscle lineage
